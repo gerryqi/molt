@@ -18,6 +18,9 @@ Chinese version: [CHANGELOG.zh-CN.md](CHANGELOG.zh-CN.md)
   auditing `nova_reopened`), so operator feed and new inspiration can drive another round.
 
 ### Fixed
+- Intrinsic telemetry drafts now pass the same size/path/symbol validation as LLM drafts before
+  entering the requirement queue; oversized review cards or cards targeting non-writable paths
+  (for example docs/) are dropped and reported via `intrinsic.LAST_FILTERED`.
 - Incubation end-to-end fixes: nova planner drafts may declare new `src/<pkg>/` modules and
   new functions (validated against profile patterns instead of host symbols); operator-fed items
   stay queued until seen (durable supply across rejected passes); nova profile uses `tests/` as its

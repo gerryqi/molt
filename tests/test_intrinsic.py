@@ -5,6 +5,7 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest import mock
 
 from molt import intrinsic
 from molt.ledger import Ledger
@@ -136,13 +137,42 @@ class TestDraftAssembly(IntrinsicBase):
         self.assertEqual(len(intrinsic.build_intrinsic_drafts(self.led, self.state, now=later)), 1)
 
     def test_run_cap(self) -> None:
-        # trigger every detector: cap at MAX_DRAFTS_PER_RUN
-        self.add_req("REQ-A", "blocked", _ago(72 * 3600))
-        self.add_failed("tests_failed", 3)
-        self.add_llm_err("planner", 5)
+        # Fake detector emits three valid drafts: assembly must cap at MAX_DRAFTS_PER_RUN.
+        def fake_detector(ledger: object, now: float) -> list[tuple[str, dict[str, object]]]:
+            base = {
+                "source": "intrinsic",
+                "priority": "medium",
+                "motivation": "evidence",
+                "acceptance": ["behavior is verifiable"],
+                "change_points": ["src/molt/planner.py"],
+                "node_id": "",
+            }
+            return [
+                (f"fake:{i}", {**base, "title": f"fake task {i}"})
+                for i in range(intrinsic.MAX_DRAFTS_PER_RUN + 1)
+            ]
+
+        with mock.patch.object(intrinsic, "DETECTORS", (fake_detector,)):
+            drafts = intrinsic.build_intrinsic_drafts(self.led, self.state, now=time.time())
+        self.assertEqual(len(drafts), intrinsic.MAX_DRAFTS_PER_RUN)
+
+    def test_invalid_intrinsic_drafts_are_filtered(self) -> None:
+        # All three big review detectors produce oversized/doc-only cards that must not queue.
+        self.add_failed("tests_failed", intrinsic.FAILURE_CLUSTER_MIN)
+        self.add_llm_err("planner", intrinsic.LLM_ERROR_MIN)
         self.add_events("deploy_failed", 2)
         drafts = intrinsic.build_intrinsic_drafts(self.led, self.state, now=time.time())
-        self.assertEqual(len(drafts), intrinsic.MAX_DRAFTS_PER_RUN)
+        self.assertEqual(drafts, [])
+        reasons = {item["reason"] for item in intrinsic.LAST_FILTERED}
+        self.assertTrue(any("size_over_limit" in reason for reason in reasons))
+        self.assertTrue(any("non_writable_path" in reason for reason in reasons))
+
+    def test_valid_blocked_stagnant_card_survives_filter(self) -> None:
+        self.add_req("REQ-A", "blocked", _ago(72 * 3600))
+        drafts = intrinsic.build_intrinsic_drafts(self.led, self.state, now=time.time())
+        self.assertEqual(len(drafts), 1)
+        self.assertIn("滞留 blocked", drafts[0]["title"])
+        self.assertEqual(intrinsic.LAST_FILTERED, [])
 
     def test_seen_file_survives_bad_json(self) -> None:
         (self.state / intrinsic.SEEN_FILE_NAME).write_text("{not json", encoding="utf-8")
