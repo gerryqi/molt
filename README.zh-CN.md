@@ -8,6 +8,8 @@
 
 当前版本：**1.6.1**。见 [CHANGELOG.zh-CN.md](CHANGELOG.zh-CN.md) 与 [docs/MILESTONES.md](docs/MILESTONES.md)。
 
+![Molt Web 控制台 — 自进化需求队列](docs/assets/molt-console-requirements.png)
+
 ## 安装
 
 一键安装（Linux / macOS / Windows Git Bash）：

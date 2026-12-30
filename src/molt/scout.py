@@ -502,6 +502,13 @@ def run_cycle(
             for _rej in rejected_list:
                 _r = ",".join(_rej.get("reasons", []))
                 log(f"[scout] rejected draft: {_rej.get('title', '')} ({_r})")
+            from . import draft_rewrite as _drw
+            _rescued = _drw.rewrite_rejected(
+                rejected_list, client, fresh,
+                snapshot_text=snapshot_text, feature_tree_text=tree_text, log=log,
+            )
+            if _rescued:
+                drafts = (drafts + _rescued)[:3]
             apply_mark_seen_policy(ledger, fresh, len(drafts), len(rejected_list))
             import difflib as _difflib
 
