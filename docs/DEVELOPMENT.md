@@ -85,10 +85,20 @@ Cheat sheet: **use English for anything a machine or the code repository reads; 
 
 ## 9. Pre-commit Checklist
 
-- [ ] Code comments/logs/commits are all English; documentation is Chinese; README/CHANGELOG are updated in both languages
+- [ ] Code comments/logs/commits are all English; README/CHANGELOG are updated in both languages
 - [ ] `python scripts/tasks.py ci` 10/10 PASS (run `bash scripts/verify_release.sh --version X.Y.Z` again at release time)
 - [ ] `docs/MILESTONES.md` status/evidence/change log updated (same commit)
 - [ ] `CHANGELOG.md` + `CHANGELOG.zh-CN.md` `[Unreleased]` entries describe this batch's behaviour changes
 - [ ] Frozen kernel untouched (or developer-track work with unit tests)
 - [ ] New/deleted files verified; no leftover junk; no secrets committed (`.env` remains ignored)
 - [ ] No unmotivated version bump / no product tag (follow the full §5 process at release time)
+
+## 10. Public Repository Flow (molt-dev → molt)
+
+- All development is committed and pushed to the private repository `gerryqi/molt-dev` first (`feat/self-evolution`). The public repository `gerryqi/molt` only receives sanitized snapshots on `main` and must never contain private git history, private tags, `state/`, or secrets.
+- The two repositories have unrelated histories (the public repo starts from an `init` snapshot), so a direct cross-repository PR from `molt-dev` is not possible. Publish changes through a snapshot PR in `gerryqi/molt`:
+  1. Push the completed work to `molt-dev` and note the commit SHA.
+  2. Clone `gerryqi/molt`, create a branch `sync/<short-sha>` from `main`, and replace the tracked tree with the matching snapshot from `molt-dev` (including executable bits such as `install.sh` and `scripts/watchdog.sh`). Never add ignored/untracked files.
+  3. Commit with an English Conventional Commit message, push the branch, and open a PR to `main`:
+     `gh pr create --repo gerryqi/molt --base main --head sync/<short-sha> --title "<English title>" --body "<English summary + molt-dev SHA>"`
+  4. Merge the PR (`gh pr merge --squash --delete-branch`) and verify the public `main` tree matches the private snapshot.
