@@ -106,6 +106,15 @@ class _FlowCase(unittest.TestCase):
 
 
 class ArtisanContractTest(_FlowCase):
+    def test_commit_message_is_english_and_lists_paths(self):
+        msg = artisan.build_commit_message(
+            {"req_id": "REQ-X", "title": "中文标题"},
+            {"id": 7, "title": "中文任务"},
+            ["src/molt/x.py", "tests/auto/test_x.py"],
+        )
+        self.assertEqual(msg, "artisan: REQ-X task 7 - update src/molt/x.py, tests/auto/test_x.py")
+        self.assertTrue(msg.isascii())
+
     def test_artisan_applies_edits_commits_branch_and_saves_artifacts(self):
         outcome = self._run_artisan([ARTISAN_REPLY])
         self.assertEqual(outcome["status"], "done")
@@ -114,7 +123,9 @@ class ArtisanContractTest(_FlowCase):
         self.assertEqual(task["status"], "done")
         worktree = self.repo / "state" / "worktrees" / f"task-{self.task_id}"
         self.assertTrue((worktree / "src" / "molt" / "contract_demo.py").is_file())
-        self.assertIn("artisan: REQ-CONTRACT-1", git(worktree, "log", "-1", "--format=%s"))
+        subject = git(worktree, "log", "-1", "--format=%s")
+        self.assertIn("artisan: REQ-CONTRACT-1", subject)
+        self.assertTrue(subject.isascii())
         diff_text, tests_log = self._artifacts()
         self.assertIn("def greet()", diff_text)
         self.assertIn("--- tests_auto ---", tests_log)

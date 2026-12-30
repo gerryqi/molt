@@ -26,12 +26,16 @@ class SupplyHelpersTest(unittest.TestCase):
         self.led = Ledger(self.settings.ledger_path)
         self.addCleanup(self.led.close)
 
-    def _add_req(self, req_id: str, status: str) -> int:
-        return self.led.add_requirement({"req_id": req_id, "title": req_id, "status": status})
+    def _add_req(self, req_id: str, status: str, workspace_id: str = "self") -> int:
+        return self.led.add_requirement(
+            {"req_id": req_id, "title": req_id, "status": status, "workspace_id": workspace_id}
+        )
 
-    def _add_task(self, rid: int, status: str) -> None:
+    def _add_task(self, rid: int, status: str, workspace_id: str = "self") -> None:
         tid = self.led.add_task(rid, "t", "i")
-        self.led.conn.execute("UPDATE tasks SET status = ? WHERE id = ?", (status, tid))
+        self.led.conn.execute(
+            "UPDATE tasks SET status = ?, workspace_id = ? WHERE id = ?", (status, workspace_id, tid)
+        )
         self.led.conn.commit()
 
     def test_open_requirement_count_only_proposed_and_building(self):
@@ -42,6 +46,12 @@ class SupplyHelpersTest(unittest.TestCase):
         self._add_task(rid, "queued")
         self.assertEqual(scout.open_requirement_count(self.led), 2)
 
+    def test_open_requirement_count_is_workspace_scoped(self):
+        self._add_req("REQ-X", "building", workspace_id="nova-temp-convert")
+        self.assertEqual(scout.open_requirement_count(self.led), 0)
+        self._add_req("REQ-S", "proposed")
+        self.assertEqual(scout.open_requirement_count(self.led), 1)
+
     def test_reject_ratio_halves_queue_target(self):
         rid = self._add_req("REQ-1", "building")
         for i in range(5):
@@ -50,6 +60,16 @@ class SupplyHelpersTest(unittest.TestCase):
         for _ in range(5):
             self._add_task(rid, "rejected")
         self.assertEqual(scout.effective_queue_target(self.led, 4), 2)
+
+    def test_reject_ratio_is_workspace_scoped(self):
+        other = self._add_req("REQ-OTHER", "deployed", workspace_id="nova-temp-convert")
+        for _ in range(10):
+            self._add_task(other, "rejected", workspace_id="nova-temp-convert")
+        self.assertEqual(scout.recent_reject_ratio(self.led), (0, 0.0))
+        self.assertEqual(scout.effective_queue_target(self.led, 4), 4)
+        self._add_req("REQ-SELF", "building")
+        self.assertEqual(scout.recent_reject_ratio(self.led), (0, 0.0))
+        self.assertEqual(scout.effective_queue_target(self.led, 4), 4)
 
     def test_supply_backoff_grows_and_caps(self):
         self.assertEqual(scout.supply_backoff(0, 1800), 60.0)
