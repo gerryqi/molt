@@ -8,6 +8,13 @@ Chinese version: [CHANGELOG.zh-CN.md](CHANGELOG.zh-CN.md)
 ## [Unreleased]
 
 ### Added
+- arXiv RSS listing source `fetch_arxiv_rss`: fetches `https://rss.arxiv.org/rss/cs.AI` without
+  spending search-API quota, normalizes `external_id` to `arxiv:<base-id>`, caps summaries at 1200
+  chars, records source errors without raising, and is merged into `collect_world` (deduped by
+  external id) whenever arXiv is enabled.
+- Cross-batch title dedupe now excludes `deployed` and `rejected` requirements (and is scoped to
+  the current workspace), so completed features no longer block new similar drafts while in-flight
+  proposed/building titles are still filtered.
 - `__main__.check_gate` lazy wrapper keeps the existing auto gate tests patchable while
   preserving the no-eager-planner-import invariant for workspace profile selection.
 - `install.sh`: one-command local installer (auto-detects Python >= 3.11, creates a virtualenv,

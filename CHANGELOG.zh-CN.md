@@ -8,6 +8,11 @@
 ## [未发布]
 
 ### 新增
+- 新增 arXiv RSS 新论文列表源 `fetch_arxiv_rss`：请求 `https://rss.arxiv.org/rss/cs.AI`，不消耗
+  搜索 API 配额，`external_id` 归一为 `arxiv:<base-id>`，摘要截断 1200 字符，异常记入来源错误且
+  不抛出；arXiv 启用时并入 `collect_world` 并按 external_id 去重。
+- 跨批标题查重排除 `deployed` 与 `rejected` 需求（并限定当前工作区），已完成功能不再拦截相似
+  新草稿，在途 proposed/building 标题仍会被过滤。
 - `__main__.check_gate` 惰性包装：保持既有自动闸门测试可 patch，同时维持导入
   `__main__` 不提前加载 planner 的工作区档案惰性约束。
 - `install.sh` 一键本地安装脚本（自动检测 Python >= 3.11、创建虚拟环境、安装 Molt 与 dashboard

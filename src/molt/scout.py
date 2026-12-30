@@ -517,7 +517,11 @@ def run_cycle(
 
             existing_titles = [
                 _norm_title(row["title"])
-                for row in ledger.rows("SELECT title FROM requirements")
+                for row in ledger.rows(
+                    "SELECT title FROM requirements "
+                    "WHERE status NOT IN ('deployed', 'rejected') AND workspace_id = ?",
+                    (_workspace.current_id(),),
+                )
                 if row.get("title")
             ]
             kept: list[dict[str, Any]] = []

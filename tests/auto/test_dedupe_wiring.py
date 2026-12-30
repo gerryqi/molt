@@ -67,6 +67,23 @@ class DedupeWiringTests(unittest.TestCase):
                 return details
         return {}
 
+    def _add_existing(self, req_id, title, status):
+        self.ledger.add_requirement(
+            {
+                "req_id": req_id,
+                "title": title,
+                "source": "github",
+                "source_url": "",
+                "priority": "medium",
+                "status": status,
+                "md_path": "",
+                "motivation": "",
+                "acceptance": [],
+                "change_points": [],
+                "node_id": "",
+            }
+        )
+
     def _run_cycle(self, drafts):
         items = [
             {
@@ -102,21 +119,7 @@ class DedupeWiringTests(unittest.TestCase):
         self.assertEqual(self._cycle_done_details().get("dropped_duplicates", 0), 0)
 
     def test_existing_ledger_title_drops_draft(self):
-        self.ledger.add_requirement(
-            {
-                "req_id": "REQ-OLD-1",
-                "title": "Add self retry",
-                "source": "github",
-                "source_url": "",
-                "priority": "medium",
-                "status": "deployed",
-                "md_path": "",
-                "motivation": "",
-                "acceptance": [],
-                "change_points": [],
-                "node_id": "",
-            }
-        )
+        self._add_existing("REQ-OLD-1", "Add self retry", "proposed")
         summary = self._run_cycle([_draft("Add self retry!")])
         self.assertEqual(summary["written"], [])
         self.assertEqual(summary.get("dropped_duplicates"), 1)
@@ -125,6 +128,23 @@ class DedupeWiringTests(unittest.TestCase):
         rows = self.ledger.rows("SELECT * FROM requirements")
         self.assertEqual(len(rows), 1)
         self.assertEqual(self._cycle_done_details().get("dropped_duplicates"), 1)
+
+    def test_deployed_ledger_title_does_not_drop_draft(self):
+        self._add_existing("REQ-OLD-2", "Add self retry", "deployed")
+        summary = self._run_cycle([_draft("Add self retry!")])
+        self.assertEqual(len(summary["written"]), 1)
+        self.assertEqual(summary.get("dropped_duplicates", 0), 0)
+        rows = self.ledger.rows("SELECT * FROM requirements")
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(self._cycle_done_details().get("dropped_duplicates"), 0)
+
+    def test_proposed_near_title_still_drops_draft(self):
+        self._add_existing("REQ-OLD-3", "Add self retry", "proposed")
+        summary = self._run_cycle([_draft("Add self retry now")])
+        self.assertEqual(summary["written"], [])
+        self.assertEqual(summary.get("dropped_duplicates"), 1)
+        rows = self.ledger.rows("SELECT * FROM requirements")
+        self.assertEqual(len(rows), 1)
 
 
 if __name__ == "__main__":

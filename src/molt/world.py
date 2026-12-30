@@ -42,6 +42,7 @@ def _bump_arxiv_stat(key: str) -> None:
 
 
 ATOM_NS = {"a": "http://www.w3.org/2005/Atom"}
+ARXIV_RSS_URL = "https://rss.arxiv.org/rss/cs.AI"
 
 # 隐藏审计集目录前缀：任何命中这些前缀的路径都不属于候选补丁的 diff 白名单。
 HIDDEN_AUDIT_PREFIXES = (
@@ -525,6 +526,55 @@ def fetch_arxiv(
     return items
 
 
+def fetch_arxiv_rss(
+    timeout: int = 25,
+    log: Callable[[str], None] | None = None,
+) -> list[dict[str, Any]]:
+    """Fetch the arXiv cs.AI RSS listing without spending search-API quota."""
+    log = log or (lambda _m: None)
+    items: list[dict[str, Any]] = []
+    _mark_executed()
+    try:
+        body = _get(ARXIV_RSS_URL, timeout=timeout)
+        root = ET.fromstring(body)
+    except Exception as exc:  # keep one bad source from killing the cycle
+        _bump_arxiv_stat("errors")
+        log(f"[world] arxiv RSS failed: {type(exc).__name__}: {exc}")
+        return []
+    nodes = root.findall(".//item")
+    if not nodes:
+        nodes = root.findall("a:entry", ATOM_NS)
+    for node in nodes:
+        if node.tag.endswith("entry"):
+            raw_link = _clean(node.findtext("a:id", default="", namespaces=ATOM_NS))
+            title = _clean(node.findtext("a:title", default="", namespaces=ATOM_NS))
+            summary = _clean(node.findtext("a:summary", default="", namespaces=ATOM_NS))
+            published = _clean(node.findtext("a:published", default="", namespaces=ATOM_NS))
+        else:
+            raw_link = _clean(node.findtext("link", default=""))
+            title = _clean(node.findtext("title", default=""))
+            summary = _clean(node.findtext("description", default=""))
+            published = _clean(node.findtext("pubDate", default=""))
+        if not raw_link:
+            continue
+        base_id, version = _split_arxiv_id(raw_link)
+        if not base_id:
+            continue
+        items.append(
+            {
+                "external_id": f"arxiv:{base_id}",
+                "source": "arxiv",
+                "title": title,
+                "url": raw_link,
+                "summary": summary[:1200],
+                "published": published,
+                "version": version,
+            }
+        )
+        _bump_arxiv_stat("count")
+    return items
+
+
 def _load_rotation_index(path: Path | None) -> int:
     if path is None:
         return 0
@@ -743,6 +793,7 @@ def collect_world(
         _SWEEP["executed"] = False
         if arxiv_enabled:
             items += fetch_arxiv(settings.arxiv_queries, log=log, state_dir=settings.state_dir)
+            items += fetch_arxiv_rss(log=log)
         else:
             log("[world] arxiv disabled by system settings")
         if github_enabled:
