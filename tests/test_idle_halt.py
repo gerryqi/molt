@@ -72,6 +72,41 @@ class TestHaltDecision(unittest.TestCase):
             finally:
                 led.close()
 
+    def test_pending_work_count_is_workspace_scoped(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            led = ledger.Ledger(str(Path(tmp) / "ledger.sqlite"))
+            try:
+                rid = led.add_requirement(
+                    {
+                        "req_id": "REQ-H-5",
+                        "title": "other workspace",
+                        "source": "arxiv",
+                        "priority": "high",
+                        "status": "proposed",
+                        "acceptance": ["a"],
+                        "workspace_id": "nova-x",
+                    }
+                )
+                tid = led.add_task(rid, "t", "other workspace queued")
+                led.conn.execute(
+                    "UPDATE tasks SET status = 'queued', workspace_id = 'nova-x' WHERE id = ?", (tid,)
+                )
+                led.conn.commit()
+                self.assertEqual(scout.pending_work_count(led), 0)
+                led.add_requirement(
+                    {
+                        "req_id": "REQ-H-6",
+                        "title": "self workspace",
+                        "source": "arxiv",
+                        "priority": "high",
+                        "status": "proposed",
+                        "acceptance": ["a"],
+                    }
+                )
+                self.assertEqual(scout.pending_work_count(led), 1)
+            finally:
+                led.close()
+
     def test_request_halt_writes_meta_audit_and_activity(self):
         with tempfile.TemporaryDirectory() as tmp:
             led = ledger.Ledger(str(Path(tmp) / "ledger.sqlite"))

@@ -249,6 +249,18 @@ def build_artisan_user(repo: Path, worktree: Path, requirement: dict[str, Any], 
     return "\n".join(parts)
 
 
+def build_commit_message(requirement: dict[str, Any], task: dict[str, Any], files: list[str]) -> str:
+    """Build an English, ASCII-only commit subject from ids and changed paths."""
+    req_id = str(requirement.get("req_id") or "").strip()
+    task_id = task.get("id", "")
+    paths = [str(path).strip() for path in files if str(path).strip()]
+    subject = f"artisan: {req_id} task {task_id}"
+    if paths:
+        subject += " - update " + ", ".join(paths)
+    # Keep private/public git history English even when requirement titles are Chinese.
+    return subject.encode("ascii", "ignore").decode("ascii")[:200]
+
+
 def process_task(
     settings: Settings,
     repo: Path,
@@ -399,7 +411,7 @@ def process_task(
             worktree,
             "commit",
             "-m",
-            f"artisan: {requirement['req_id']} task {task['id']} — {requirement['title']} / {task['title']}"[:200],
+            build_commit_message(requirement, task, list(diff_info["files"])),
         )
         success = True
         break

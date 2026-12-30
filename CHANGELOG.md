@@ -18,6 +18,12 @@ Chinese version: [CHANGELOG.zh-CN.md](CHANGELOG.zh-CN.md)
   auditing `nova_reopened`), so operator feed and new inspiration can drive another round.
 
 ### Fixed
+- Artisan commit subjects are now English ASCII summaries built from requirement/task ids and
+  changed file paths (`artisan: REQ-... task N - update ...`), even when requirement titles are
+  Chinese, keeping private/public git history English.
+- Scout queue-depth, reject-ratio and pending-work counters are now workspace-scoped, so archived
+  or incubated workspaces can no longer keep the self loop out of idle halt or distort its queue
+  throttle.
 - Intrinsic telemetry drafts now pass the same size/path/symbol validation as LLM drafts before
   entering the requirement queue; oversized review cards or cards targeting non-writable paths
   (for example docs/) are dropped and reported via `intrinsic.LAST_FILTERED`.

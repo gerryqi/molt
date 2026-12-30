@@ -245,10 +245,14 @@ def update_last_fresh(ledger: Ledger, fresh: int, now: float | None = None) -> f
 
 
 def pending_work_count(ledger: Ledger) -> int:
-    """Open work in the Ledger: proposed/building requirements plus queued/leased/done tasks."""
+    """Open work in the Ledger for the current workspace (proposed/building + queued/leased/done)."""
+    wid = _workspace.current_id()
     rows = ledger.rows(
-        "SELECT (SELECT COUNT(*) FROM requirements WHERE status IN ('proposed', 'building'))"
-        " + (SELECT COUNT(*) FROM tasks WHERE status IN ('queued', 'leased', 'done')) AS n"
+        "SELECT (SELECT COUNT(*) FROM requirements WHERE status IN ('proposed', 'building')"
+        " AND workspace_id = ?)"
+        " + (SELECT COUNT(*) FROM tasks WHERE status IN ('queued', 'leased', 'done')"
+        " AND workspace_id = ?) AS n",
+        (wid, wid),
     )
     try:
         return int(rows[0]["n"] or 0)
@@ -672,8 +676,13 @@ DEFAULT_QUEUE_TARGET = 4
 
 
 def open_requirement_count(ledger: Ledger) -> int:
-    """Queue depth: requirements waiting for or being worked on (proposed + building)."""
-    rows = ledger.rows("SELECT COUNT(*) AS n FROM requirements WHERE status IN ('proposed', 'building')")
+    """Queue depth for the current workspace: requirements waiting or being worked on."""
+    wid = _workspace.current_id()
+    rows = ledger.rows(
+        "SELECT COUNT(*) AS n FROM requirements "
+        "WHERE status IN ('proposed', 'building') AND workspace_id = ?",
+        (wid,),
+    )
     try:
         return int(rows[0]["n"] or 0)
     except Exception:
@@ -681,10 +690,12 @@ def open_requirement_count(ledger: Ledger) -> int:
 
 
 def recent_reject_ratio(ledger: Ledger, window: int = 20) -> tuple[int, float]:
-    """(reviewed_count, non-merged ratio) over the newest reviewed tasks."""
+    """(reviewed_count, non-merged ratio) over the current workspace's newest reviewed tasks."""
+    wid = _workspace.current_id()
     rows = ledger.rows(
-        "SELECT status FROM tasks WHERE status IN ('merged', 'rejected', 'failed') ORDER BY id DESC LIMIT ?",
-        (window,),
+        "SELECT status FROM tasks WHERE status IN ('merged', 'rejected', 'failed')"
+        " AND workspace_id = ? ORDER BY id DESC LIMIT ?",
+        (wid, window),
     )
     if not rows:
         return 0, 0.0
