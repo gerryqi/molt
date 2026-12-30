@@ -8,6 +8,8 @@ Keywords: self-evolving agents · recursive self-improvement (RSI) · autonomous
 
 Current version: **1.6.1**. See [CHANGELOG.md](CHANGELOG.md) and [docs/MILESTONES.md](docs/MILESTONES.md).
 
+![Molt web console — self-evolution requirement queue](docs/assets/molt-console-requirements.png)
+
 ## Install
 
 One-command setup (Linux / macOS / Git Bash on Windows):
