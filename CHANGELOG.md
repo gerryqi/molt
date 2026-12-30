@@ -8,6 +8,8 @@ Chinese version: [CHANGELOG.zh-CN.md](CHANGELOG.zh-CN.md)
 ## [Unreleased]
 
 ### Added
+- `__main__.check_gate` lazy wrapper keeps the existing auto gate tests patchable while
+  preserving the no-eager-planner-import invariant for workspace profile selection.
 - `install.sh`: one-command local installer (auto-detects Python >= 3.11, creates a virtualenv,
   installs Molt with the dashboard extra and optional `--dev`/`--web` flags, prepares `.env`, and
   prints next steps); README install section updated.

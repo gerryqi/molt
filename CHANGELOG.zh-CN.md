@@ -8,6 +8,8 @@
 ## [未发布]
 
 ### 新增
+- `__main__.check_gate` 惰性包装：保持既有自动闸门测试可 patch，同时维持导入
+  `__main__` 不提前加载 planner 的工作区档案惰性约束。
 - `install.sh` 一键本地安装脚本（自动检测 Python >= 3.11、创建虚拟环境、安装 Molt 与 dashboard
   依赖、支持 `--dev`/`--web` 选项、准备 `.env` 并打印后续步骤）；README 增加安装章节。
 - 已毕业的孵化项目可重新孵化（工坊列表中已毕业项目的按钮变为「重新孵化」→ `workshop.start`

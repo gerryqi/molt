@@ -94,7 +94,7 @@ class WorldSourceStoreTest(unittest.TestCase):
 @unittest.skipUnless(HAVE_TESTCLIENT, "fastapi TestClient (httpx) not installed")
 class WorldSourcesApiTest(unittest.TestCase):
     def setUp(self):
-        from molt import auth, dashboard, runtime_settings
+        from molt import auth, dashboard
 
         self.tmp = Path(tempfile.mkdtemp())
         self.settings = _settings(self.tmp)

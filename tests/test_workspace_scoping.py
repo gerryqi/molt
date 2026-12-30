@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from molt import api, features, planner, runtime_settings, seed, world, workshop, workspace
+from molt import api, planner, runtime_settings, world, workshop, workspace
 from molt.config import Settings
 from molt.ledger import Ledger
 
