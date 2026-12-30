@@ -12,12 +12,15 @@ from typing import Callable
 from .config import Settings
 
 
+def check_gate(task: dict) -> tuple[bool, str | None]:
+    """Run the planner gate, importing planner lazily to keep workspace selection lazy."""
+    from .planner import check_gate as _check_gate
+
+    return _check_gate(task)
+
+
 def dispatch_tasks(tasks: list[dict]) -> list[dict]:
     """Filter tasks through gate check; skip violations with a warning."""
-    # Imported lazily: importing planner freezes its workspace profile at import time, which
-    # must not happen before `molt nova run/supervise` selects MOLT_WORKSPACE.
-    from .planner import check_gate
-
     accepted: list[dict] = []
     for task in tasks:
         passed, reason = check_gate(task)
