@@ -55,40 +55,47 @@ class TestWorldCache(unittest.TestCase):
 
     def test_first_sweep_fetches_and_caches(self) -> None:
         with mock.patch.object(world, "fetch_arxiv", _net_fetch([_item("a1")])), \
-             mock.patch.object(world, "fetch_github", _net_fetch([_item("g1", "github")])):
+             mock.patch.object(world, "fetch_github", _net_fetch([_item("g1", "github")])), \
+             mock.patch.object(world, "fetch_arxiv_rss", _skip_fetch()):
             items = world.collect_world(self.settings, refresh_seconds=3600, now=1000.0)
         self.assertEqual({i["external_id"] for i in items}, {"a1", "g1"})
         self.assertTrue((Path(self._tmp.name) / "world_cache.json").exists())
 
     def test_second_call_serves_cache_without_network(self) -> None:
         with mock.patch.object(world, "fetch_arxiv", _net_fetch([_item("a1")])), \
-             mock.patch.object(world, "fetch_github", _skip_fetch()):
+             mock.patch.object(world, "fetch_github", _skip_fetch()), \
+             mock.patch.object(world, "fetch_arxiv_rss", _skip_fetch()):
             world.collect_world(self.settings, refresh_seconds=3600, now=1000.0)
 
         def _boom(*a, **k):
             raise AssertionError("network must not be used on cache hit")
 
-        with mock.patch.object(world, "fetch_arxiv", _boom), mock.patch.object(world, "fetch_github", _boom):
+        with mock.patch.object(world, "fetch_arxiv", _boom), mock.patch.object(world, "fetch_github", _boom), \
+             mock.patch.object(world, "fetch_arxiv_rss", _boom):
             items = world.collect_world(self.settings, refresh_seconds=3600, now=4599.0)
         self.assertEqual([i["external_id"] for i in items], ["a1"])
 
     def test_expired_cache_triggers_refetch(self) -> None:
         with mock.patch.object(world, "fetch_arxiv", _net_fetch([_item("a1")]),
-                               ), mock.patch.object(world, "fetch_github", _skip_fetch()):
+                               ), mock.patch.object(world, "fetch_github", _skip_fetch()), \
+             mock.patch.object(world, "fetch_arxiv_rss", _skip_fetch()):
             world.collect_world(self.settings, refresh_seconds=60, now=1000.0)
         with mock.patch.object(world, "fetch_arxiv", _net_fetch([_item("a2")]),
-                               ), mock.patch.object(world, "fetch_github", _skip_fetch()):
+                               ), mock.patch.object(world, "fetch_github", _skip_fetch()), \
+             mock.patch.object(world, "fetch_arxiv_rss", _skip_fetch()):
             items = world.collect_world(self.settings, refresh_seconds=60, now=1061.0)
         self.assertIn("a2", {i["external_id"] for i in items})
 
     def test_zero_network_sweep_is_not_cached(self) -> None:
         with mock.patch.object(world, "fetch_arxiv", _skip_fetch()), \
-             mock.patch.object(world, "fetch_github", _skip_fetch()):
+             mock.patch.object(world, "fetch_github", _skip_fetch()), \
+             mock.patch.object(world, "fetch_arxiv_rss", _skip_fetch()):
             items = world.collect_world(self.settings, refresh_seconds=3600, now=1000.0)
         self.assertEqual(items, [])
         self.assertFalse((Path(self._tmp.name) / "world_cache.json").exists())
         with mock.patch.object(world, "fetch_arxiv", _net_fetch([_item("a1")]),
-                               ), mock.patch.object(world, "fetch_github", _skip_fetch()):
+                               ), mock.patch.object(world, "fetch_github", _skip_fetch()), \
+             mock.patch.object(world, "fetch_arxiv_rss", _skip_fetch()):
             items = world.collect_world(self.settings, refresh_seconds=3600, now=1100.0)
         self.assertEqual([i["external_id"] for i in items], ["a1"])
 
@@ -100,7 +107,8 @@ class TestWorldCache(unittest.TestCase):
             return [_item("a1")]
 
         with mock.patch.object(world, "fetch_arxiv", _counting), \
-             mock.patch.object(world, "fetch_github", _skip_fetch()):
+             mock.patch.object(world, "fetch_github", _skip_fetch()), \
+             mock.patch.object(world, "fetch_arxiv_rss", _skip_fetch()):
             world.collect_world(self.settings, refresh_seconds=0, now=1000.0)
             world.collect_world(self.settings, refresh_seconds=0, now=1001.0)
         self.assertEqual(len(calls), 2)
@@ -119,21 +127,25 @@ class TestFeedInbox(unittest.TestCase):
         depth = world.append_feed_item(self.state, _item("op:1", "operator"))
         self.assertEqual(depth, 1)
         with mock.patch.object(world, "fetch_arxiv", _skip_fetch()), \
-             mock.patch.object(world, "fetch_github", _skip_fetch()):
+             mock.patch.object(world, "fetch_github", _skip_fetch()), \
+             mock.patch.object(world, "fetch_arxiv_rss", _skip_fetch()):
             items = world.collect_world(self.settings, refresh_seconds=3600, now=1000.0)
         self.assertEqual([i["external_id"] for i in items], ["op:1"])
         with mock.patch.object(world, "fetch_arxiv", _skip_fetch()), \
-             mock.patch.object(world, "fetch_github", _skip_fetch()):
+             mock.patch.object(world, "fetch_github", _skip_fetch()), \
+             mock.patch.object(world, "fetch_arxiv_rss", _skip_fetch()):
             items = world.collect_world(self.settings, refresh_seconds=3600, now=1001.0)
         self.assertNotIn("op:1", {i["external_id"] for i in items})
 
     def test_feed_survives_cache_hit(self) -> None:
         with mock.patch.object(world, "fetch_arxiv", _net_fetch([_item("a1")]),
-                               ), mock.patch.object(world, "fetch_github", _skip_fetch()):
+                               ), mock.patch.object(world, "fetch_github", _skip_fetch()), \
+             mock.patch.object(world, "fetch_arxiv_rss", _skip_fetch()):
             world.collect_world(self.settings, refresh_seconds=3600, now=1000.0)
         world.append_feed_item(self.state, _item("op:9", "operator"))
         with mock.patch.object(world, "fetch_arxiv", _boom_fetch(),
-                               ), mock.patch.object(world, "fetch_github", _boom_fetch()):
+                               ), mock.patch.object(world, "fetch_github", _boom_fetch()), \
+             mock.patch.object(world, "fetch_arxiv_rss", _boom_fetch()):
             items = world.collect_world(self.settings, refresh_seconds=3600, now=1001.0)
         self.assertEqual({i["external_id"] for i in items}, {"a1", "op:9"})
 

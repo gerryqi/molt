@@ -326,7 +326,7 @@ class FeedDurabilityTest(unittest.TestCase):
         })
         with mock.patch.object(world, "fetch_arxiv", return_value=[]), mock.patch.object(
             world, "fetch_github", return_value=[]
-        ):
+        ), mock.patch.object(world, "fetch_arxiv_rss", return_value=[]):
             first = world.collect_world(settings, refresh_seconds=3600, seen_check=lambda _eid: False)
             self.assertIn("operator:keep", {i["external_id"] for i in first})
             inbox = json.loads((settings.state_dir / "world_feed.json").read_text(encoding="utf-8"))
