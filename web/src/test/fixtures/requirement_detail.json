@@ -1,0 +1,60 @@
+{
+  "events": [
+    {
+      "action": "requirement_created",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "requirement:REQ-20261224-0722-1",
+      "id": 484,
+      "ts": "2026-12-24T07:22:22+00:00"
+    }
+  ],
+  "markdown": "[redacted]",
+  "markdown_bytes": 1950,
+  "markdown_truncated": false,
+  "requirement": {
+    "acceptance": [
+      "[redacted]",
+      "[redacted]"
+    ],
+    "change_points": [
+      "[redacted]",
+      "[redacted]"
+    ],
+    "created_at": "2026-12-24T07:22:22+00:00",
+    "id": 45,
+    "md_path": "[redacted]",
+    "motivation": "[redacted]",
+    "node_id": "F-002",
+    "priority": "high",
+    "req_id": "REQ-20261224-0722-1",
+    "source": "manual",
+    "source_url": "",
+    "status": "deployed",
+    "title": "[redacted]",
+    "updated_at": "2026-12-24T07:33:11+00:00"
+  },
+  "schema_version": 1,
+  "tasks": [
+    {
+      "assignee": "artisan-26272",
+      "attempts": 1,
+      "branch": "",
+      "failure_class": "",
+      "id": 77,
+      "status": "merged",
+      "title": "[redacted]",
+      "updated_at": "2026-12-24T07:33:11+00:00"
+    },
+    {
+      "assignee": "artisan-26272",
+      "attempts": 1,
+      "branch": "",
+      "failure_class": "",
+      "id": 76,
+      "status": "failed",
+      "title": "[redacted]",
+      "updated_at": "2026-12-24T07:28:31+00:00"
+    }
+  ]
+}

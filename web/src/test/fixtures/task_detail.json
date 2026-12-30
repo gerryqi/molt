@@ -1,0 +1,66 @@
+{
+  "artifacts": [
+    {
+      "created_at": "2026-12-24T07:42:36+00:00",
+      "exists": true,
+      "id": 135,
+      "kind": "diff",
+      "name": "diff.patch",
+      "path": "[redacted]",
+      "sha256": "[redacted]",
+      "summary": "[redacted]"
+    },
+    {
+      "created_at": "2026-12-24T07:42:36+00:00",
+      "exists": true,
+      "id": 136,
+      "kind": "tests",
+      "name": "tests.log",
+      "path": "[redacted]",
+      "sha256": "[redacted]",
+      "summary": "[redacted]"
+    }
+  ],
+  "events": [
+    {
+      "action": "task_done",
+      "actor": "artisan",
+      "details": "{\"redacted\": true}",
+      "entity": "task:78",
+      "id": 496,
+      "ts": "2026-12-24T07:42:36+00:00"
+    },
+    {
+      "action": "task_created",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "task:78",
+      "id": 495,
+      "ts": "2026-12-24T07:41:27+00:00"
+    }
+  ],
+  "requirement": {
+    "req_id": "REQ-20261224-0234-1",
+    "status": "deployed",
+    "title": "[redacted]"
+  },
+  "schema_version": 1,
+  "task": {
+    "artifact_path": "[redacted]",
+    "assignee": "artisan-25644",
+    "attempts": 1,
+    "branch": "",
+    "created_at": "2026-12-24T07:41:27+00:00",
+    "failure_class": "",
+    "id": 78,
+    "instructions": "[redacted]",
+    "lease_expires_at": "2026-12-24T07:56:29+00:00",
+    "requirement_id": 26,
+    "result_summary": "[redacted]",
+    "status": "merged",
+    "title": "[redacted]",
+    "updated_at": "2026-12-24T07:43:29+00:00",
+    "verdict": "[redacted]",
+    "worktree": ""
+  }
+}

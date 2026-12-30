@@ -1,0 +1,23 @@
+.env
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+state/
+
+# local tooling caches / build output
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+build/
+dist/
+.hermes/
+
+# Next.js console (planned)
+web/node_modules/
+web/.next/
+web/out/
+*.tsbuildinfo
+web/playwright-report/
+web/test-results/
+web/coverage/

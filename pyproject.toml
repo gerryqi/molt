@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "molt"
+version = "1.6.1"
+description = "Molt: a self-evolving agent loop (Scout -> Ledger -> Steward -> Artisan -> Anchor)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+# The read-only dashboard is the only part that needs third-party packages.
+dashboard = ["fastapi>=0.115", "uvicorn>=0.30"]
+# Local development tooling (lint / type check). Not needed at runtime.
+dev = ["ruff>=0.12", "mypy>=1.16"]
+
+[project.scripts]
+molt = "molt.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["state", ".venv", "web", "docs"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["src/molt"]
+ignore_missing_imports = true

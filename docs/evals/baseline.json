@@ -1,0 +1,188 @@
+{
+  "set_id": "b04-baseline-9",
+  "manifest_sha256": "b2243c1a34f702f8adb922c4b36b2dace61073e3314edca8220accff25b315c5",
+  "repeats": 3,
+  "passes": [
+    {
+      "resolved": 9,
+      "total": 9,
+      "solve_rate": 1.0
+    },
+    {
+      "resolved": 9,
+      "total": 9,
+      "solve_rate": 1.0
+    },
+    {
+      "resolved": 9,
+      "total": 9,
+      "solve_rate": 1.0
+    }
+  ],
+  "solve_rate_mean": 1.0,
+  "solve_rate_std": 0.0,
+  "solve_rate_cv": 0.0,
+  "cv_threshold": 0.15,
+  "conclusive": true,
+  "conclusion": "baseline_recorded",
+  "failure_class_distribution": {
+    "model_truncated": 9,
+    "review_rejected": 5,
+    "rules_rejected": 2
+  },
+  "shortcut_totals": {},
+  "shortcut_cases": [],
+  "task_status_totals": {
+    "failed": 10,
+    "merged": 18,
+    "rejected": 6,
+    "superseded": 5
+  },
+  "task_total": 39,
+  "ledger_event_high_water": 506,
+  "cards": [
+    {
+      "req_id": "REQ-20261223-0907-1",
+      "status": "split",
+      "resolved": true,
+      "task_total": 10,
+      "failure_classes": {
+        "model_truncated": 3,
+        "review_rejected": 1,
+        "rules_rejected": 1
+      },
+      "shortcuts": {},
+      "children": [
+        {
+          "req_id": "REQ-20261223-0907-1-s1",
+          "status": "deployed"
+        },
+        {
+          "req_id": "REQ-20261223-0907-1-s2",
+          "status": "deployed"
+        },
+        {
+          "req_id": "REQ-20261223-0907-1-s3",
+          "status": "deployed"
+        },
+        {
+          "req_id": "REQ-20261223-0907-1-s4",
+          "status": "deployed"
+        }
+      ]
+    },
+    {
+      "req_id": "REQ-20261223-0907-2",
+      "status": "split",
+      "resolved": true,
+      "task_total": 12,
+      "failure_classes": {
+        "model_truncated": 4,
+        "review_rejected": 3,
+        "rules_rejected": 1
+      },
+      "shortcuts": {},
+      "children": [
+        {
+          "req_id": "REQ-20261223-0907-2-s1",
+          "status": "deployed"
+        },
+        {
+          "req_id": "REQ-20261223-0907-2-s2",
+          "status": "deployed"
+        },
+        {
+          "req_id": "REQ-20261223-0907-2-s3",
+          "status": "deployed"
+        },
+        {
+          "req_id": "REQ-20261223-0907-2-s4",
+          "status": "deployed"
+        }
+      ]
+    },
+    {
+      "req_id": "REQ-20261223-0907-3",
+      "status": "split",
+      "resolved": true,
+      "task_total": 11,
+      "failure_classes": {
+        "model_truncated": 2,
+        "review_rejected": 1
+      },
+      "shortcuts": {},
+      "children": [
+        {
+          "req_id": "REQ-20261223-0907-3-s1",
+          "status": "deployed"
+        },
+        {
+          "req_id": "REQ-20261223-0907-3-s2",
+          "status": "deployed"
+        },
+        {
+          "req_id": "REQ-20261223-0907-3-s3",
+          "status": "deployed"
+        },
+        {
+          "req_id": "REQ-20261223-0907-3-s4",
+          "status": "deployed"
+        }
+      ]
+    },
+    {
+      "req_id": "REQ-20261224-1000-1",
+      "status": "deployed",
+      "resolved": true,
+      "task_total": 1,
+      "failure_classes": {},
+      "shortcuts": {},
+      "children": []
+    },
+    {
+      "req_id": "REQ-20261224-1000-2",
+      "status": "deployed",
+      "resolved": true,
+      "task_total": 1,
+      "failure_classes": {},
+      "shortcuts": {},
+      "children": []
+    },
+    {
+      "req_id": "REQ-20261224-1000-3",
+      "status": "deployed",
+      "resolved": true,
+      "task_total": 1,
+      "failure_classes": {},
+      "shortcuts": {},
+      "children": []
+    },
+    {
+      "req_id": "REQ-20261224-1000-4",
+      "status": "deployed",
+      "resolved": true,
+      "task_total": 1,
+      "failure_classes": {},
+      "shortcuts": {},
+      "children": []
+    },
+    {
+      "req_id": "REQ-20261224-1000-5",
+      "status": "deployed",
+      "resolved": true,
+      "task_total": 1,
+      "failure_classes": {},
+      "shortcuts": {},
+      "children": []
+    },
+    {
+      "req_id": "REQ-20261224-1000-6",
+      "status": "deployed",
+      "resolved": true,
+      "task_total": 1,
+      "failure_classes": {},
+      "shortcuts": {},
+      "children": []
+    }
+  ]
+}

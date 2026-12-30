@@ -1,0 +1,160 @@
+{
+  "set_id": "b04-baseline-9",
+  "description": "Fixed replay set for E2-2/B-04: the three REQ-20261223-0907 parent cards plus the six REQ-20261224-1000 cards, captured from the Ledger as steady-state input.",
+  "cards": [
+    {
+      "req_id": "REQ-20261223-0907-1",
+      "title": "自修改验收闸门：分离可见测试与隐藏规格审计，拒绝\"拟合测试\"的违规补丁",
+      "node_id": "F-003",
+      "source": "arxiv",
+      "source_url": "http://arxiv.org/abs/2612.36177v1",
+      "priority": "high",
+      "acceptance": [
+        "新增一个对 LLM 不可见、不进入自我修改提示上下文的 held-out 审计集（仓库内独立目录并加访问白名单），CI 在每次候选修改被接受前必须运行它",
+        "存在自动化回归用例：注入一个能通过可见测试但故意违反规格的补丁（如删除校验/放宽断言），闸门必须以非零退出码拒绝，并记录 violation 计数",
+        "部署/回滚日志中同时记录 visible-test 通过率与 audit 通过率两个字段，可从日志查询到二者差值；差值超过设定阈值时自动触发回滚",
+        "文档中明确\"自我修改不得读取/修改隐藏审计集\"的规则，并由一个测试断言审计集文件不在候选修改的 diff 路径白名单内"
+      ],
+      "change_points": [
+        "evaluation/ 下新增 hidden audit suite 模块与调用入口",
+        "部署闸门 deploy_gate：增加 visible-tests + audit 双通道判定",
+        "回滚日志 schema 扩展 audit_pass_rate 字段",
+        "diff 白名单校验工具"
+      ]
+    },
+    {
+      "req_id": "REQ-20261223-0907-2",
+      "title": "自我评测基准防投毒：基准清单签名、来源溯源与干净留出集",
+      "node_id": "F-007",
+      "source": "arxiv",
+      "source_url": "http://arxiv.org/abs/2609.17817v1",
+      "priority": "high",
+      "acceptance": [
+        "基准/测试用例文件写入内容哈希并登记到受签名的 manifest；加载基准时校验哈希，失配则拒绝本次自评并给出告警（有自动化测试覆盖失配路径）",
+        "存在一个与自我修改循环完全隔离的 held-out 干净评测集，测试断言自我修改流程的读写路径中不包含该目录",
+        "回归测试：向基准集中注入一条期望\"放行脆弱实现\"的恶意条目，系统必须在进入自评前检出并标记为被拒绝，且该条目不会被用于打分",
+        "每条基准条目记录来源（URL/提交号/生成器）并在报告中可回溯输出"
+      ],
+      "change_points": [
+        "benchmark/ 新增 manifest 哈希校验与签名检查",
+        "自评入口增加基准完整性前置校验与拒绝分支",
+        "新增 held-out clean eval 配置与路径隔离策略",
+        "报告输出增加基准来源溯源字段"
+      ]
+    },
+    {
+      "req_id": "REQ-20261223-0907-3",
+      "title": "失败复现经验库：把\"重试成功\"的恢复轨迹沉淀为可检索记忆，用于修正技能与提示词",
+      "node_id": "F-001",
+      "source": "arxiv",
+      "source_url": "http://arxiv.org/abs/2612.37318v1",
+      "priority": "medium",
+      "acceptance": [
+        "新增 recovery_case 存储：每条含 task_id、失败步骤、错误信息、重试动作、结果标记，可写入并在下次同类任务中按检索规则召回（有单元测试验证写入-检索闭环）",
+        "在固定任务集上开启/关闭经验召回的 A/B 测试，开启组的首次重试成功率高于关闭组（结果落盘为可复现的评测报告）",
+        "技能/提示词修订链路接入经验库：基于\"选择错误\"类案例自动生成对技能描述的修正提案，且提案必须经过现有测试闸门才可被接受（有测试断言未过闸门的提案不落库）",
+        "经验库有容量上限与去重策略，测试验证超出上限时按最旧/最低效用淘汰且不产生重复条目"
+      ],
+      "change_points": [
+        "memory/ 新增 recovery_experience store 与检索接口",
+        "重试循环中埋点记录失败→恢复轨迹",
+        "技能/提示词修订器增加从经验库生成修正提案的分支",
+        "A/B 评测脚本与报告输出"
+      ]
+    },
+    {
+      "req_id": "REQ-20261224-1000-1",
+      "title": "arXiv 外部 ID 归一化，同一论文不同版本不重复成卡",
+      "node_id": "F-002",
+      "source": "manual",
+      "source_url": "",
+      "priority": "high",
+      "acceptance": [
+        "world.fetch_arxiv 生成的 external_id 统一为 arxiv:<基础ID>（去掉末尾 vN 版本后缀，例如 abs/2612.36177v2 与 abs/2612.36177v1 都归一为 arxiv:2612.36177），item[\"version\"] 记录 v2/v1，url 保留原链接（tests/auto/test_arxiv_normalize.py 用 unittest.mock.patch 替换 world._get 返回离线 Atom XML 覆盖）",
+        "同一论文两个版本条目经 fetch_arxiv 后 external_id 相同、version 不同；用临时 Ledger 校验：标记其中一条后另一条 is_seen 也为 True（同文件覆盖）"
+      ],
+      "change_points": [
+        "src/molt/world.py: 新增 _normalize_arxiv_id（去版本后缀），fetch_arxiv 用它生成 external_id 并写入 version 字段",
+        "新建 tests/auto/test_arxiv_normalize.py（离线 Atom XML，patch molt.world._get）"
+      ]
+    },
+    {
+      "req_id": "REQ-20261224-1000-2",
+      "title": "arXiv 增量抓取窗口与游标，避免两轮之间新论文被漏掉",
+      "node_id": "F-002",
+      "source": "manual",
+      "source_url": "",
+      "priority": "high",
+      "acceptance": [
+        "world.fetch_arxiv 增加可选参数 state_dir；提供时从 <state_dir>/world_cursors.json 读取每个 query 的上次最新 published 作游标：有游标就请求 submittedDate:[游标 TO 当前时间] 区间，无游标或游标不可用时请求最近 14 天窗口；max_results 默认提到 20；抓取成功后把该 query 最新 published 写回游标文件；collect_world 调用 fetch_arxiv 时传入 settings.state_dir（tests/auto/test_arxiv_cursor.py patch world._get，断言首次请求 URL 含 submittedDate 区间与 max_results=20，二次请求的区间下限等于上次写回的最新 published）",
+        "游标文件内容损坏（非法 JSON）或写入失败时回退为无游标窗口抓取并继续，不抛异常（同文件用预置坏 JSON 的 state_dir 覆盖）"
+      ],
+      "change_points": [
+        "src/molt/world.py: fetch_arxiv 增加 state_dir 参数、游标读写小函数、submittedDate 区间与 per_query 默认 20；collect_world 透传 state_dir",
+        "新建 tests/auto/test_arxiv_cursor.py（临时 state_dir + patch world._get）"
+      ]
+    },
+    {
+      "req_id": "REQ-20261224-1000-3",
+      "title": "草稿批内与跨批去重接入真实流程",
+      "node_id": "F-002",
+      "source": "manual",
+      "source_url": "",
+      "priority": "high",
+      "acceptance": [
+        "planner.generate_requirements 返回前对草稿调用 dedupe_drafts（批内去重）；scout.run_cycle 写盘前把每条草稿标题归一化（小写、去标点与空白）后与账本既有需求（含 split: 子需求、deployed/blocked）标题比较，difflib.SequenceMatcher 比例 ≥0.85 的草稿丢弃且不写 md 不建需求行；丢弃条数写入 cycle_done 事件 details 的 dropped_duplicates（tests/auto/test_dedupe_wiring.py 覆盖：批内重复只写 1 条；账本已有同名需求时草稿不落盘且 dropped_duplicates=1）"
+      ],
+      "change_points": [
+        "src/molt/planner.py: generate_requirements 末尾调用 dedupe_drafts；src/molt/scout.py: 写盘前跨批标题相似度去重 + cycle_done details 增 dropped_duplicates",
+        "新建 tests/auto/test_dedupe_wiring.py"
+      ]
+    },
+    {
+      "req_id": "REQ-20261224-1000-4",
+      "title": "LLM 失败时不标记 seen，避免一次模型抖动丢掉整批新条目",
+      "node_id": "F-002",
+      "source": "manual",
+      "source_url": "",
+      "priority": "high",
+      "acceptance": [
+        "scout.run_cycle 的 mark_seen 只在 LLM 调用成功返回后执行：client.complete_json 抛异常时本批条目不标记 seen（再跑一轮仍视为 fresh）；正常返回（包括 requirements 为空列表）时照常标记（tests/auto/test_seen_semantics.py 覆盖这两个分支，用临时 Ledger 断言 is_seen 取值）"
+      ],
+      "change_points": [
+        "src/molt/scout.py: run_cycle 中把 mark_seen 移到 LLM 成功返回之后（异常路径不标记）",
+        "新建 tests/auto/test_seen_semantics.py"
+      ]
+    },
+    {
+      "req_id": "REQ-20261224-1000-5",
+      "title": "Scout 侧规模红线与来源/路径规则前置过滤草稿",
+      "node_id": "F-002",
+      "source": "manual",
+      "source_url": "",
+      "priority": "high",
+      "acceptance": [
+        "planner.generate_requirements 返回前逐条校验并丢弃不合规草稿：sizing.size_report 判定超限（验收 >2 或改动点 >2）；草稿 source 与 source_url 对应条目的 source 不一致；acceptance/change_points 文本点名冻结内核文件名（按 sandbox.FROZEN_FILES 各路径的 basename 判断，测试里用 basename 动态生成，不要写死字面量）或不可写目录 evaluation/、docs/、scripts/、configs/（tests/auto/test_planner_gate.py 覆盖四类丢弃与合规草稿保留）",
+        "planner 暴露模块级 LAST_REJECTED 列表记录本批被丢弃草稿的 {title, reasons}，每次 generate_requirements 开始时清空（同测试文件断言被拒草稿 reasons 含对应原因）"
+      ],
+      "change_points": [
+        "src/molt/planner.py: 新增 _draft_violations 校验并在 generate_requirements 中过滤、维护 LAST_REJECTED",
+        "新建 tests/auto/test_planner_gate.py"
+      ]
+    },
+    {
+      "req_id": "REQ-20261224-1000-6",
+      "title": "cycle_done 审计补诊断字段与源健康统计",
+      "node_id": "F-002",
+      "source": "manual",
+      "source_url": "",
+      "priority": "high",
+      "acceptance": [
+        "world.collect_world 结束时把每源统计写入模块级 WORLD_SOURCE_STATS：{\"arxiv\": {\"count\": n, \"errors\": e}, \"github\": {...}}，errors 计抓取请求失败次数（fetch_arxiv/fetch_github 捕获异常时自增；tests/auto/test_cycle_diagnostics.py patch world._get 让 github 请求抛错，断言 github errors ≥1）",
+        "scout.run_cycle 的 cycle_done 事件 details 增加 llm_called（bool）、dropped_by_rules（int，取 planner.LAST_REJECTED 长度，不存在时 0）、per_source（dict，取 world.WORLD_SOURCE_STATS，不存在时空 dict）；collect 被测试注入时 per_source 允许为空 dict（同文件断言字段存在与类型）"
+      ],
+      "change_points": [
+        "src/molt/world.py: WORLD_SOURCE_STATS 计数；src/molt/scout.py: cycle_done details 增三字段",
+        "新建 tests/auto/test_cycle_diagnostics.py"
+      ]
+    }
+  ]
+}

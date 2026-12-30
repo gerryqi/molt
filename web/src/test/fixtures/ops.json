@@ -1,0 +1,87 @@
+{
+  "checks": [
+    {
+      "detail": "[redacted]",
+      "name": "state_dir_writable",
+      "ok": true,
+      "required": true
+    },
+    {
+      "detail": "[redacted]",
+      "name": "env_file",
+      "ok": true,
+      "required": false
+    },
+    {
+      "detail": "[redacted]",
+      "name": "llm_api_key",
+      "ok": true,
+      "required": false
+    },
+    {
+      "detail": "[redacted]",
+      "name": "ledger_integrity",
+      "ok": true,
+      "required": true
+    },
+    {
+      "detail": "[redacted]",
+      "name": "ledger_writable",
+      "ok": true,
+      "required": true
+    },
+    {
+      "detail": "[redacted]",
+      "name": "ledger_schema",
+      "ok": true,
+      "required": true
+    },
+    {
+      "detail": "[redacted]",
+      "name": "ledger_audit",
+      "ok": true,
+      "required": true
+    },
+    {
+      "detail": "[redacted]",
+      "name": "active_version",
+      "ok": true,
+      "required": true
+    },
+    {
+      "detail": "[redacted]",
+      "name": "active_snapshot",
+      "ok": true,
+      "required": true
+    },
+    {
+      "detail": "[redacted]",
+      "name": "heartbeat_scout",
+      "ok": true,
+      "required": true
+    },
+    {
+      "detail": "[redacted]",
+      "name": "heartbeat_steward",
+      "ok": true,
+      "required": true
+    },
+    {
+      "detail": "[redacted]",
+      "name": "heartbeat_artisan",
+      "ok": true,
+      "required": true
+    },
+    {
+      "detail": "[redacted]",
+      "name": "disk_free",
+      "ok": true,
+      "required": true
+    }
+  ],
+  "failed": [],
+  "product_version": "1.5.0",
+  "ready": true,
+  "schema_version": 1,
+  "warnings": []
+}

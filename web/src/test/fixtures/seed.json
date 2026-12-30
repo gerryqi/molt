@@ -1,0 +1,44 @@
+{
+  "content": "[redacted]",
+  "goal": "[redacted]",
+  "mode": "self",
+  "present": true,
+  "red_lines": [
+    "[redacted]",
+    "[redacted]",
+    "[redacted]",
+    "[redacted]",
+    "[redacted]"
+  ],
+  "schema_version": 1,
+  "sha256": "[redacted]",
+  "success_criteria": [
+    "[redacted]",
+    "[redacted]",
+    "[redacted]",
+    "[redacted]",
+    "[redacted]",
+    "[redacted]"
+  ],
+  "updated": "2026-12-24",
+  "version": 2,
+  "versions": [
+    {
+      "created_at": "2026-12-24T01:15:42+00:00",
+      "mode": "self",
+      "path": "[redacted]",
+      "sha256": "[redacted]",
+      "version": 2,
+      "workspace": "."
+    },
+    {
+      "created_at": "2026-12-23T09:53:19+00:00",
+      "mode": "self",
+      "path": "[redacted]",
+      "sha256": "[redacted]",
+      "version": 1,
+      "workspace": "."
+    }
+  ],
+  "workspace": "."
+}

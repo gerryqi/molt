@@ -1,0 +1,1638 @@
+{
+  "actors": [
+    {
+      "actor": "steward",
+      "count": 160
+    },
+    {
+      "actor": "anchor",
+      "count": 139
+    },
+    {
+      "actor": "scout",
+      "count": 103
+    },
+    {
+      "actor": "artisan",
+      "count": 78
+    },
+    {
+      "actor": "developer",
+      "count": 57
+    },
+    {
+      "actor": "admin",
+      "count": 8
+    },
+    {
+      "actor": "system",
+      "count": 7
+    }
+  ],
+  "has_more": true,
+  "items": [
+    {
+      "action": "cycle_done",
+      "actor": "scout",
+      "details": "{\"redacted\": true}",
+      "entity": "scout:cycle",
+      "id": 552,
+      "ts": "2026-12-24T10:16:15+00:00"
+    },
+    {
+      "action": "role_restart",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "role:artisan",
+      "id": 551,
+      "ts": "2026-12-24T10:16:11+00:00"
+    },
+    {
+      "action": "role_restart",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "role:steward",
+      "id": 550,
+      "ts": "2026-12-24T10:16:11+00:00"
+    },
+    {
+      "action": "role_restart",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "role:scout",
+      "id": 549,
+      "ts": "2026-12-24T10:16:11+00:00"
+    },
+    {
+      "action": "operator_start",
+      "actor": "admin",
+      "details": "{\"redacted\": true}",
+      "entity": "molt:loop",
+      "id": 548,
+      "ts": "2026-12-24T10:16:11+00:00"
+    },
+    {
+      "action": "operator_stop",
+      "actor": "admin",
+      "details": "{\"redacted\": true}",
+      "entity": "molt:loop",
+      "id": 547,
+      "ts": "2026-12-24T10:13:45+00:00"
+    },
+    {
+      "action": "cycle_done",
+      "actor": "scout",
+      "details": "{\"redacted\": true}",
+      "entity": "scout:cycle",
+      "id": 546,
+      "ts": "2026-12-24T10:02:04+00:00"
+    },
+    {
+      "action": "role_restart",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "role:artisan",
+      "id": 545,
+      "ts": "2026-12-24T10:02:00+00:00"
+    },
+    {
+      "action": "role_restart",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "role:steward",
+      "id": 544,
+      "ts": "2026-12-24T10:02:00+00:00"
+    },
+    {
+      "action": "role_restart",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "role:scout",
+      "id": 543,
+      "ts": "2026-12-24T10:02:00+00:00"
+    },
+    {
+      "action": "operator_start",
+      "actor": "admin",
+      "details": "{\"redacted\": true}",
+      "entity": "molt:loop",
+      "id": 542,
+      "ts": "2026-12-24T10:01:59+00:00"
+    },
+    {
+      "action": "operator_stop",
+      "actor": "admin",
+      "details": "{\"redacted\": true}",
+      "entity": "molt:loop",
+      "id": 541,
+      "ts": "2026-12-24T10:01:56+00:00"
+    },
+    {
+      "action": "login",
+      "actor": "admin",
+      "details": "{\"redacted\": true}",
+      "entity": "user:admin",
+      "id": 540,
+      "ts": "2026-12-24T10:01:51+00:00"
+    },
+    {
+      "action": "password_changed",
+      "actor": "admin",
+      "details": "{\"redacted\": true}",
+      "entity": "user:admin",
+      "id": 539,
+      "ts": "2026-12-24T10:01:44+00:00"
+    },
+    {
+      "action": "login",
+      "actor": "admin",
+      "details": "{\"redacted\": true}",
+      "entity": "user:admin",
+      "id": 538,
+      "ts": "2026-12-24T09:52:13+00:00"
+    },
+    {
+      "action": "login",
+      "actor": "admin",
+      "details": "{\"redacted\": true}",
+      "entity": "user:admin",
+      "id": 537,
+      "ts": "2026-12-24T09:52:07+00:00"
+    },
+    {
+      "action": "deploy_ok",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v1.1.0",
+      "id": 536,
+      "ts": "2026-12-24T09:51:31+00:00"
+    },
+    {
+      "action": "cycle_done",
+      "actor": "scout",
+      "details": "{\"redacted\": true}",
+      "entity": "scout:cycle",
+      "id": 535,
+      "ts": "2026-12-24T09:50:55+00:00"
+    },
+    {
+      "action": "deploy_started",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v1.1.0",
+      "id": 534,
+      "ts": "2026-12-24T09:50:51+00:00"
+    },
+    {
+      "action": "deploy_requested",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v1.1.0",
+      "id": 533,
+      "ts": "2026-12-24T09:50:50+00:00"
+    },
+    {
+      "action": "admin_bootstrapped",
+      "actor": "system",
+      "details": "{\"redacted\": true}",
+      "entity": "user:admin",
+      "id": 532,
+      "ts": "2026-12-24T09:50:37+00:00"
+    },
+    {
+      "action": "deploy_ok",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-20261224-f2-3-1",
+      "id": 531,
+      "ts": "2026-12-24T09:35:11+00:00"
+    },
+    {
+      "action": "cycle_done",
+      "actor": "scout",
+      "details": "{\"redacted\": true}",
+      "entity": "scout:cycle",
+      "id": 530,
+      "ts": "2026-12-24T09:34:29+00:00"
+    },
+    {
+      "action": "deploy_started",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-20261224-f2-3-1",
+      "id": 529,
+      "ts": "2026-12-24T09:34:25+00:00"
+    },
+    {
+      "action": "deploy_requested",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-20261224-f2-3-1",
+      "id": 528,
+      "ts": "2026-12-24T09:34:25+00:00"
+    },
+    {
+      "action": "deploy_ok",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v1.0.0",
+      "id": 527,
+      "ts": "2026-12-24T09:27:55+00:00"
+    },
+    {
+      "action": "cycle_done",
+      "actor": "scout",
+      "details": "{\"redacted\": true}",
+      "entity": "scout:cycle",
+      "id": 526,
+      "ts": "2026-12-24T09:27:24+00:00"
+    },
+    {
+      "action": "deploy_started",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v1.0.0",
+      "id": 525,
+      "ts": "2026-12-24T09:27:09+00:00"
+    },
+    {
+      "action": "deploy_requested",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v1.0.0",
+      "id": 524,
+      "ts": "2026-12-24T09:27:09+00:00"
+    },
+    {
+      "action": "deploy_ok",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-20261224-p3-b05-b10-1",
+      "id": 523,
+      "ts": "2026-12-24T09:20:19+00:00"
+    },
+    {
+      "action": "cycle_done",
+      "actor": "scout",
+      "details": "{\"redacted\": true}",
+      "entity": "scout:cycle",
+      "id": 522,
+      "ts": "2026-12-24T09:19:50+00:00"
+    },
+    {
+      "action": "deploy_started",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-20261224-p3-b05-b10-1",
+      "id": 521,
+      "ts": "2026-12-24T09:19:36+00:00"
+    },
+    {
+      "action": "idle_resume",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "molt:loop",
+      "id": 520,
+      "ts": "2026-12-24T09:19:33+00:00"
+    },
+    {
+      "action": "deploy_requested",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-20261224-p3-b05-b10-1",
+      "id": 519,
+      "ts": "2026-12-24T09:19:32+00:00"
+    },
+    {
+      "action": "idle_halt",
+      "actor": "scout",
+      "details": "{\"redacted\": true}",
+      "entity": "molt:loop",
+      "id": 518,
+      "ts": "2026-12-24T09:09:44+00:00"
+    },
+    {
+      "action": "cycle_done",
+      "actor": "scout",
+      "details": "{\"redacted\": true}",
+      "entity": "scout:cycle",
+      "id": 517,
+      "ts": "2026-12-24T09:09:44+00:00"
+    },
+    {
+      "action": "deploy_ok",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-20261224-p3-runbooks-b03-1",
+      "id": 516,
+      "ts": "2026-12-24T08:40:01+00:00"
+    },
+    {
+      "action": "cycle_done",
+      "actor": "scout",
+      "details": "{\"redacted\": true}",
+      "entity": "scout:cycle",
+      "id": 515,
+      "ts": "2026-12-24T08:39:37+00:00"
+    },
+    {
+      "action": "deploy_started",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-20261224-p3-runbooks-b03-1",
+      "id": 514,
+      "ts": "2026-12-24T08:39:24+00:00"
+    },
+    {
+      "action": "deploy_requested",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-20261224-p3-runbooks-b03-1",
+      "id": 513,
+      "ts": "2026-12-24T08:39:22+00:00"
+    },
+    {
+      "action": "deploy_ok",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-20261224-b04-eval-1",
+      "id": 512,
+      "ts": "2026-12-24T08:22:41+00:00"
+    },
+    {
+      "action": "cycle_done",
+      "actor": "scout",
+      "details": "{\"redacted\": true}",
+      "entity": "scout:cycle",
+      "id": 511,
+      "ts": "2026-12-24T08:22:22+00:00"
+    },
+    {
+      "action": "deploy_started",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-20261224-b04-eval-1",
+      "id": 510,
+      "ts": "2026-12-24T08:22:08+00:00"
+    },
+    {
+      "action": "deploy_requested",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-20261224-b04-eval-1",
+      "id": 509,
+      "ts": "2026-12-24T08:22:06+00:00"
+    },
+    {
+      "action": "cycle_done",
+      "actor": "scout",
+      "details": "{\"redacted\": true}",
+      "entity": "scout:cycle",
+      "id": 508,
+      "ts": "2026-12-24T08:19:00+00:00"
+    },
+    {
+      "action": "eval_replay",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "eval:b04-baseline-9",
+      "id": 507,
+      "ts": "2026-12-24T08:18:43+00:00"
+    },
+    {
+      "action": "cycle_done",
+      "actor": "scout",
+      "details": "{\"redacted\": true}",
+      "entity": "scout:cycle",
+      "id": 506,
+      "ts": "2026-12-24T07:48:40+00:00"
+    },
+    {
+      "action": "deploy_ok",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-20261224-w02-w03-w07-1",
+      "id": 505,
+      "ts": "2026-12-24T07:48:37+00:00"
+    },
+    {
+      "action": "deploy_started",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-20261224-w02-w03-w07-1",
+      "id": 504,
+      "ts": "2026-12-24T07:48:23+00:00"
+    },
+    {
+      "action": "deploy_requested",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-20261224-w02-w03-w07-1",
+      "id": 503,
+      "ts": "2026-12-24T07:48:21+00:00"
+    },
+    {
+      "action": "cycle_done",
+      "actor": "scout",
+      "details": "{\"redacted\": true}",
+      "entity": "scout:cycle",
+      "id": 502,
+      "ts": "2026-12-24T07:47:47+00:00"
+    },
+    {
+      "action": "requirement_closed",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "requirement:REQ-20261224-0237-1",
+      "id": 501,
+      "ts": "2026-12-24T07:46:32+00:00"
+    },
+    {
+      "action": "cycle_done",
+      "actor": "scout",
+      "details": "{\"redacted\": true}",
+      "entity": "scout:cycle",
+      "id": 500,
+      "ts": "2026-12-24T07:43:45+00:00"
+    },
+    {
+      "action": "deploy_ok",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-0234-1-t78",
+      "id": 499,
+      "ts": "2026-12-24T07:43:32+00:00"
+    },
+    {
+      "action": "deploy_started",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-0234-1-t78",
+      "id": 498,
+      "ts": "2026-12-24T07:43:30+00:00"
+    },
+    {
+      "action": "deploy_requested",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-0234-1-t78",
+      "id": 497,
+      "ts": "2026-12-24T07:43:29+00:00"
+    },
+    {
+      "action": "task_done",
+      "actor": "artisan",
+      "details": "{\"redacted\": true}",
+      "entity": "task:78",
+      "id": 496,
+      "ts": "2026-12-24T07:42:36+00:00"
+    },
+    {
+      "action": "task_created",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "task:78",
+      "id": 495,
+      "ts": "2026-12-24T07:41:27+00:00"
+    },
+    {
+      "action": "requirement_reopened",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "requirement:REQ-20261224-0234-1",
+      "id": 494,
+      "ts": "2026-12-24T07:41:24+00:00"
+    },
+    {
+      "action": "cycle_done",
+      "actor": "scout",
+      "details": "{\"redacted\": true}",
+      "entity": "scout:cycle",
+      "id": 493,
+      "ts": "2026-12-24T07:33:27+00:00"
+    },
+    {
+      "action": "deploy_ok",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-0722-1-t77",
+      "id": 492,
+      "ts": "2026-12-24T07:33:14+00:00"
+    },
+    {
+      "action": "deploy_started",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-0722-1-t77",
+      "id": 491,
+      "ts": "2026-12-24T07:33:13+00:00"
+    },
+    {
+      "action": "deploy_requested",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-0722-1-t77",
+      "id": 490,
+      "ts": "2026-12-24T07:33:11+00:00"
+    },
+    {
+      "action": "task_done",
+      "actor": "artisan",
+      "details": "{\"redacted\": true}",
+      "entity": "task:77",
+      "id": 489,
+      "ts": "2026-12-24T07:32:38+00:00"
+    },
+    {
+      "action": "task_created",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "task:77",
+      "id": 488,
+      "ts": "2026-12-24T07:28:38+00:00"
+    },
+    {
+      "action": "task_failed",
+      "actor": "artisan",
+      "details": "{\"redacted\": true}",
+      "entity": "task:76",
+      "id": 487,
+      "ts": "2026-12-24T07:28:31+00:00"
+    },
+    {
+      "action": "task_created",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "task:76",
+      "id": 486,
+      "ts": "2026-12-24T07:22:29+00:00"
+    },
+    {
+      "action": "note",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "b01:third_segment",
+      "id": 485,
+      "ts": "2026-12-24T07:22:22+00:00"
+    },
+    {
+      "action": "requirement_created",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "requirement:REQ-20261224-0722-1",
+      "id": 484,
+      "ts": "2026-12-24T07:22:22+00:00"
+    },
+    {
+      "action": "cycle_done",
+      "actor": "scout",
+      "details": "{\"redacted\": true}",
+      "entity": "scout:cycle",
+      "id": 483,
+      "ts": "2026-12-24T07:17:09+00:00"
+    },
+    {
+      "action": "deploy_ok",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-0713-2-t75",
+      "id": 482,
+      "ts": "2026-12-24T07:16:32+00:00"
+    },
+    {
+      "action": "deploy_started",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-0713-2-t75",
+      "id": 481,
+      "ts": "2026-12-24T07:16:31+00:00"
+    },
+    {
+      "action": "deploy_requested",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-0713-2-t75",
+      "id": 480,
+      "ts": "2026-12-24T07:16:30+00:00"
+    },
+    {
+      "action": "task_done",
+      "actor": "artisan",
+      "details": "{\"redacted\": true}",
+      "entity": "task:75",
+      "id": 479,
+      "ts": "2026-12-24T07:16:12+00:00"
+    },
+    {
+      "action": "task_created",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "task:75",
+      "id": 478,
+      "ts": "2026-12-24T07:15:36+00:00"
+    },
+    {
+      "action": "deploy_ok",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-0713-1-t74",
+      "id": 477,
+      "ts": "2026-12-24T07:15:33+00:00"
+    },
+    {
+      "action": "deploy_started",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-0713-1-t74",
+      "id": 476,
+      "ts": "2026-12-24T07:15:32+00:00"
+    },
+    {
+      "action": "deploy_requested",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-0713-1-t74",
+      "id": 475,
+      "ts": "2026-12-24T07:15:30+00:00"
+    },
+    {
+      "action": "task_done",
+      "actor": "artisan",
+      "details": "{\"redacted\": true}",
+      "entity": "task:74",
+      "id": 474,
+      "ts": "2026-12-24T07:15:13+00:00"
+    },
+    {
+      "action": "task_requeued",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "task:74",
+      "id": 473,
+      "ts": "2026-12-24T07:14:46+00:00"
+    },
+    {
+      "action": "deploy_ok",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-20261224-review-stable-1",
+      "id": 472,
+      "ts": "2026-12-24T07:14:32+00:00"
+    },
+    {
+      "action": "deploy_started",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-20261224-review-stable-1",
+      "id": 471,
+      "ts": "2026-12-24T07:14:31+00:00"
+    },
+    {
+      "action": "deploy_requested",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-20261224-review-stable-1",
+      "id": 470,
+      "ts": "2026-12-24T07:14:31+00:00"
+    },
+    {
+      "action": "task_created",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "task:74",
+      "id": 469,
+      "ts": "2026-12-24T07:14:00+00:00"
+    },
+    {
+      "action": "task_rejected",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "task:73",
+      "id": 468,
+      "ts": "2026-12-24T07:13:58+00:00"
+    },
+    {
+      "action": "task_done",
+      "actor": "artisan",
+      "details": "{\"redacted\": true}",
+      "entity": "task:73",
+      "id": 467,
+      "ts": "2026-12-24T07:13:38+00:00"
+    },
+    {
+      "action": "task_created",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "task:73",
+      "id": 466,
+      "ts": "2026-12-24T07:13:11+00:00"
+    },
+    {
+      "action": "task_superseded",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "task:72",
+      "id": 465,
+      "ts": "2026-12-24T07:13:09+00:00"
+    },
+    {
+      "action": "task_superseded",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "task:71",
+      "id": 464,
+      "ts": "2026-12-24T07:13:09+00:00"
+    },
+    {
+      "action": "requirement_split",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "requirement:REQ-20261224-0645-2",
+      "id": 463,
+      "ts": "2026-12-24T07:13:09+00:00"
+    },
+    {
+      "action": "requirement_split_child",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "requirement:REQ-20261224-0713-2",
+      "id": 462,
+      "ts": "2026-12-24T07:13:09+00:00"
+    },
+    {
+      "action": "requirement_created",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "requirement:REQ-20261224-0713-2",
+      "id": 461,
+      "ts": "2026-12-24T07:13:09+00:00"
+    },
+    {
+      "action": "requirement_split_child",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "requirement:REQ-20261224-0713-1",
+      "id": 460,
+      "ts": "2026-12-24T07:13:09+00:00"
+    },
+    {
+      "action": "requirement_created",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "requirement:REQ-20261224-0713-1",
+      "id": 459,
+      "ts": "2026-12-24T07:13:09+00:00"
+    },
+    {
+      "action": "task_failed",
+      "actor": "artisan",
+      "details": "{\"redacted\": true}",
+      "entity": "task:72",
+      "id": 458,
+      "ts": "2026-12-24T07:09:56+00:00"
+    },
+    {
+      "action": "task_created",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "task:72",
+      "id": 457,
+      "ts": "2026-12-24T07:09:12+00:00"
+    },
+    {
+      "action": "task_rejected",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "task:71",
+      "id": 456,
+      "ts": "2026-12-24T07:09:08+00:00"
+    },
+    {
+      "action": "cycle_done",
+      "actor": "scout",
+      "details": "{\"redacted\": true}",
+      "entity": "scout:cycle",
+      "id": 455,
+      "ts": "2026-12-24T07:08:36+00:00"
+    },
+    {
+      "action": "task_done",
+      "actor": "artisan",
+      "details": "{\"redacted\": true}",
+      "entity": "task:71",
+      "id": 454,
+      "ts": "2026-12-24T07:08:04+00:00"
+    },
+    {
+      "action": "task_requeued",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "task:71",
+      "id": 453,
+      "ts": "2026-12-24T07:07:20+00:00"
+    },
+    {
+      "action": "deploy_ok",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-20261224-artisan-8k-1",
+      "id": 452,
+      "ts": "2026-12-24T07:07:07+00:00"
+    },
+    {
+      "action": "deploy_started",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-20261224-artisan-8k-1",
+      "id": 451,
+      "ts": "2026-12-24T07:07:06+00:00"
+    },
+    {
+      "action": "deploy_requested",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-20261224-artisan-8k-1",
+      "id": 450,
+      "ts": "2026-12-24T07:07:05+00:00"
+    },
+    {
+      "action": "deploy_ok",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-0645-3-t70",
+      "id": 449,
+      "ts": "2026-12-24T07:06:02+00:00"
+    },
+    {
+      "action": "deploy_started",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-0645-3-t70",
+      "id": 448,
+      "ts": "2026-12-24T07:06:01+00:00"
+    },
+    {
+      "action": "deploy_requested",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-0645-3-t70",
+      "id": 447,
+      "ts": "2026-12-24T07:05:59+00:00"
+    },
+    {
+      "action": "task_done",
+      "actor": "artisan",
+      "details": "{\"redacted\": true}",
+      "entity": "task:70",
+      "id": 446,
+      "ts": "2026-12-24T07:05:36+00:00"
+    },
+    {
+      "action": "cycle_done",
+      "actor": "scout",
+      "details": "{\"redacted\": true}",
+      "entity": "scout:cycle",
+      "id": 445,
+      "ts": "2026-12-24T07:02:59+00:00"
+    },
+    {
+      "action": "task_created",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "task:71",
+      "id": 444,
+      "ts": "2026-12-24T07:02:34+00:00"
+    },
+    {
+      "action": "deploy_ok",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-20261224-evidence-norm-1",
+      "id": 443,
+      "ts": "2026-12-24T07:02:31+00:00"
+    },
+    {
+      "action": "deploy_started",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-20261224-evidence-norm-1",
+      "id": 442,
+      "ts": "2026-12-24T07:02:29+00:00"
+    },
+    {
+      "action": "deploy_requested",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-20261224-evidence-norm-1",
+      "id": 441,
+      "ts": "2026-12-24T07:02:25+00:00"
+    },
+    {
+      "action": "requirement_reopened",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "requirement:REQ-20261224-0645-3",
+      "id": 440,
+      "ts": "2026-12-24T07:02:25+00:00"
+    },
+    {
+      "action": "requirement_reopened",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "requirement:REQ-20261224-0645-2",
+      "id": 439,
+      "ts": "2026-12-24T07:02:25+00:00"
+    },
+    {
+      "action": "task_superseded",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "task:69",
+      "id": 438,
+      "ts": "2026-12-24T07:02:25+00:00"
+    },
+    {
+      "action": "task_superseded",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "task:68",
+      "id": 437,
+      "ts": "2026-12-24T07:02:25+00:00"
+    },
+    {
+      "action": "task_superseded",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "task:67",
+      "id": 436,
+      "ts": "2026-12-24T07:02:25+00:00"
+    },
+    {
+      "action": "task_requeued",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "task:70",
+      "id": 435,
+      "ts": "2026-12-24T06:59:53+00:00"
+    },
+    {
+      "action": "loop_stopped",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "molt:loop",
+      "id": 434,
+      "ts": "2026-12-24T06:59:53+00:00"
+    },
+    {
+      "action": "task_created",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "task:70",
+      "id": 433,
+      "ts": "2026-12-24T06:59:36+00:00"
+    },
+    {
+      "action": "task_rejected",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "task:69",
+      "id": 432,
+      "ts": "2026-12-24T06:59:23+00:00"
+    },
+    {
+      "action": "task_done",
+      "actor": "artisan",
+      "details": "{\"redacted\": true}",
+      "entity": "task:69",
+      "id": 431,
+      "ts": "2026-12-24T06:58:52+00:00"
+    },
+    {
+      "action": "task_created",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "task:69",
+      "id": 430,
+      "ts": "2026-12-24T06:57:09+00:00"
+    },
+    {
+      "action": "requirement_blocked",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "requirement:REQ-20261224-0645-2",
+      "id": 429,
+      "ts": "2026-12-24T06:57:03+00:00"
+    },
+    {
+      "action": "task_rejected",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "task:68",
+      "id": 428,
+      "ts": "2026-12-24T06:57:03+00:00"
+    },
+    {
+      "action": "task_done",
+      "actor": "artisan",
+      "details": "{\"redacted\": true}",
+      "entity": "task:68",
+      "id": 427,
+      "ts": "2026-12-24T06:56:43+00:00"
+    },
+    {
+      "action": "cycle_done",
+      "actor": "scout",
+      "details": "{\"redacted\": true}",
+      "entity": "scout:cycle",
+      "id": 426,
+      "ts": "2026-12-24T06:55:28+00:00"
+    },
+    {
+      "action": "task_requeued",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "task:68",
+      "id": 425,
+      "ts": "2026-12-24T06:53:38+00:00"
+    },
+    {
+      "action": "loop_stopped",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "molt:loop",
+      "id": 424,
+      "ts": "2026-12-24T06:53:17+00:00"
+    },
+    {
+      "action": "task_created",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "task:68",
+      "id": 423,
+      "ts": "2026-12-24T06:52:57+00:00"
+    },
+    {
+      "action": "task_failed",
+      "actor": "artisan",
+      "details": "{\"redacted\": true}",
+      "entity": "task:67",
+      "id": 422,
+      "ts": "2026-12-24T06:52:53+00:00"
+    },
+    {
+      "action": "cycle_done",
+      "actor": "scout",
+      "details": "{\"redacted\": true}",
+      "entity": "scout:cycle",
+      "id": 421,
+      "ts": "2026-12-24T06:51:11+00:00"
+    },
+    {
+      "action": "task_created",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "task:67",
+      "id": 420,
+      "ts": "2026-12-24T06:51:00+00:00"
+    },
+    {
+      "action": "deploy_ok",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-0645-1-t66",
+      "id": 419,
+      "ts": "2026-12-24T06:50:57+00:00"
+    },
+    {
+      "action": "deploy_started",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-0645-1-t66",
+      "id": 418,
+      "ts": "2026-12-24T06:50:57+00:00"
+    },
+    {
+      "action": "deploy_requested",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-0645-1-t66",
+      "id": 417,
+      "ts": "2026-12-24T06:50:56+00:00"
+    },
+    {
+      "action": "task_done",
+      "actor": "artisan",
+      "details": "{\"redacted\": true}",
+      "entity": "task:66",
+      "id": 416,
+      "ts": "2026-12-24T06:50:38+00:00"
+    },
+    {
+      "action": "task_created",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "task:66",
+      "id": 415,
+      "ts": "2026-12-24T06:49:48+00:00"
+    },
+    {
+      "action": "task_rejected",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "task:65",
+      "id": 414,
+      "ts": "2026-12-24T06:49:46+00:00"
+    },
+    {
+      "action": "task_done",
+      "actor": "artisan",
+      "details": "{\"redacted\": true}",
+      "entity": "task:65",
+      "id": 413,
+      "ts": "2026-12-24T06:49:17+00:00"
+    },
+    {
+      "action": "cycle_done",
+      "actor": "scout",
+      "details": "{\"redacted\": true}",
+      "entity": "scout:cycle",
+      "id": 412,
+      "ts": "2026-12-24T06:48:27+00:00"
+    },
+    {
+      "action": "task_created",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "task:65",
+      "id": 411,
+      "ts": "2026-12-24T06:48:10+00:00"
+    },
+    {
+      "action": "deploy_ok",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-20261224-p2-wiring-1",
+      "id": 410,
+      "ts": "2026-12-24T06:48:07+00:00"
+    },
+    {
+      "action": "deploy_started",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-20261224-p2-wiring-1",
+      "id": 409,
+      "ts": "2026-12-24T06:48:06+00:00"
+    },
+    {
+      "action": "deploy_requested",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-20261224-p2-wiring-1",
+      "id": 408,
+      "ts": "2026-12-24T06:48:02+00:00"
+    },
+    {
+      "action": "requirement_created",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "requirement:REQ-20261224-0645-3",
+      "id": 407,
+      "ts": "2026-12-24T06:45:52+00:00"
+    },
+    {
+      "action": "requirement_created",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "requirement:REQ-20261224-0645-2",
+      "id": 406,
+      "ts": "2026-12-24T06:45:52+00:00"
+    },
+    {
+      "action": "requirement_created",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "requirement:REQ-20261224-0645-1",
+      "id": 405,
+      "ts": "2026-12-24T06:45:52+00:00"
+    },
+    {
+      "action": "cycle_done",
+      "actor": "scout",
+      "details": "{\"redacted\": true}",
+      "entity": "scout:cycle",
+      "id": 404,
+      "ts": "2026-12-24T04:45:30+00:00"
+    },
+    {
+      "action": "cycle_done",
+      "actor": "scout",
+      "details": "{\"redacted\": true}",
+      "entity": "scout:cycle",
+      "id": 403,
+      "ts": "2026-12-24T04:40:06+00:00"
+    },
+    {
+      "action": "cycle_done",
+      "actor": "scout",
+      "details": "{\"redacted\": true}",
+      "entity": "scout:cycle",
+      "id": 402,
+      "ts": "2026-12-24T04:35:57+00:00"
+    },
+    {
+      "action": "deploy_ok",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-0433-1-t64",
+      "id": 401,
+      "ts": "2026-12-24T04:34:23+00:00"
+    },
+    {
+      "action": "deploy_started",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-0433-1-t64",
+      "id": 400,
+      "ts": "2026-12-24T04:34:22+00:00"
+    },
+    {
+      "action": "deploy_requested",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-0433-1-t64",
+      "id": 399,
+      "ts": "2026-12-24T04:34:21+00:00"
+    },
+    {
+      "action": "task_done",
+      "actor": "artisan",
+      "details": "{\"redacted\": true}",
+      "entity": "task:64",
+      "id": 398,
+      "ts": "2026-12-24T04:34:08+00:00"
+    },
+    {
+      "action": "task_created",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "task:64",
+      "id": 397,
+      "ts": "2026-12-24T04:33:49+00:00"
+    },
+    {
+      "action": "cycle_done",
+      "actor": "scout",
+      "details": "{\"redacted\": true}",
+      "entity": "scout:cycle",
+      "id": 396,
+      "ts": "2026-12-24T04:33:46+00:00"
+    },
+    {
+      "action": "requirement_created",
+      "actor": "scout",
+      "details": "{\"redacted\": true}",
+      "entity": "requirement:REQ-20261224-0433-1",
+      "id": 395,
+      "ts": "2026-12-24T04:33:46+00:00"
+    },
+    {
+      "action": "cycle_done",
+      "actor": "scout",
+      "details": "{\"redacted\": true}",
+      "entity": "scout:cycle",
+      "id": 394,
+      "ts": "2026-12-24T04:01:40+00:00"
+    },
+    {
+      "action": "deploy_ok",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-1045-1-t63",
+      "id": 393,
+      "ts": "2026-12-24T04:01:13+00:00"
+    },
+    {
+      "action": "deploy_started",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-1045-1-t63",
+      "id": 392,
+      "ts": "2026-12-24T04:01:12+00:00"
+    },
+    {
+      "action": "deploy_requested",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-1045-1-t63",
+      "id": 391,
+      "ts": "2026-12-24T04:01:10+00:00"
+    },
+    {
+      "action": "task_done",
+      "actor": "artisan",
+      "details": "{\"redacted\": true}",
+      "entity": "task:63",
+      "id": 390,
+      "ts": "2026-12-24T04:00:42+00:00"
+    },
+    {
+      "action": "task_created",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "task:63",
+      "id": 389,
+      "ts": "2026-12-24T03:58:35+00:00"
+    },
+    {
+      "action": "task_failed",
+      "actor": "artisan",
+      "details": "{\"redacted\": true}",
+      "entity": "task:62",
+      "id": 388,
+      "ts": "2026-12-24T03:58:33+00:00"
+    },
+    {
+      "action": "task_created",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "task:62",
+      "id": 387,
+      "ts": "2026-12-24T03:54:16+00:00"
+    },
+    {
+      "action": "requirement_created",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "requirement:REQ-20261224-1045-1",
+      "id": 386,
+      "ts": "2026-12-24T03:54:14+00:00"
+    },
+    {
+      "action": "requirement_priority_raised",
+      "actor": "developer",
+      "details": "{\"redacted\": true}",
+      "entity": "requirement:REQ-20261224-1000-6",
+      "id": 385,
+      "ts": "2026-12-24T03:54:14+00:00"
+    },
+    {
+      "action": "cycle_done",
+      "actor": "scout",
+      "details": "{\"redacted\": true}",
+      "entity": "scout:cycle",
+      "id": 384,
+      "ts": "2026-12-24T03:52:57+00:00"
+    },
+    {
+      "action": "cycle_done",
+      "actor": "scout",
+      "details": "{\"redacted\": true}",
+      "entity": "scout:cycle",
+      "id": 383,
+      "ts": "2026-12-24T03:22:59+00:00"
+    },
+    {
+      "action": "deploy_ok",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-0240-3-t61",
+      "id": 382,
+      "ts": "2026-12-24T03:22:53+00:00"
+    },
+    {
+      "action": "deploy_started",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-0240-3-t61",
+      "id": 381,
+      "ts": "2026-12-24T03:22:52+00:00"
+    },
+    {
+      "action": "deploy_requested",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-0240-3-t61",
+      "id": 380,
+      "ts": "2026-12-24T03:22:50+00:00"
+    },
+    {
+      "action": "task_done",
+      "actor": "artisan",
+      "details": "{\"redacted\": true}",
+      "entity": "task:61",
+      "id": 379,
+      "ts": "2026-12-24T03:22:37+00:00"
+    },
+    {
+      "action": "task_created",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "task:61",
+      "id": 378,
+      "ts": "2026-12-24T03:21:59+00:00"
+    },
+    {
+      "action": "cycle_done",
+      "actor": "scout",
+      "details": "{\"redacted\": true}",
+      "entity": "scout:cycle",
+      "id": 377,
+      "ts": "2026-12-24T03:21:59+00:00"
+    },
+    {
+      "action": "deploy_ok",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-0310-3-t60",
+      "id": 376,
+      "ts": "2026-12-24T03:21:56+00:00"
+    },
+    {
+      "action": "deploy_started",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-0310-3-t60",
+      "id": 375,
+      "ts": "2026-12-24T03:21:55+00:00"
+    },
+    {
+      "action": "deploy_requested",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-0310-3-t60",
+      "id": 374,
+      "ts": "2026-12-24T03:21:54+00:00"
+    },
+    {
+      "action": "task_done",
+      "actor": "artisan",
+      "details": "{\"redacted\": true}",
+      "entity": "task:60",
+      "id": 373,
+      "ts": "2026-12-24T03:21:41+00:00"
+    },
+    {
+      "action": "cycle_done",
+      "actor": "scout",
+      "details": "{\"redacted\": true}",
+      "entity": "scout:cycle",
+      "id": 372,
+      "ts": "2026-12-24T03:21:27+00:00"
+    },
+    {
+      "action": "task_created",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "task:60",
+      "id": 371,
+      "ts": "2026-12-24T03:21:21+00:00"
+    },
+    {
+      "action": "deploy_ok",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-0310-2-t59",
+      "id": 370,
+      "ts": "2026-12-24T03:21:19+00:00"
+    },
+    {
+      "action": "deploy_started",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-0310-2-t59",
+      "id": 369,
+      "ts": "2026-12-24T03:21:17+00:00"
+    },
+    {
+      "action": "deploy_requested",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-0310-2-t59",
+      "id": 368,
+      "ts": "2026-12-24T03:21:16+00:00"
+    },
+    {
+      "action": "task_done",
+      "actor": "artisan",
+      "details": "{\"redacted\": true}",
+      "entity": "task:59",
+      "id": 367,
+      "ts": "2026-12-24T03:20:54+00:00"
+    },
+    {
+      "action": "cycle_done",
+      "actor": "scout",
+      "details": "{\"redacted\": true}",
+      "entity": "scout:cycle",
+      "id": 366,
+      "ts": "2026-12-24T03:17:49+00:00"
+    },
+    {
+      "action": "task_created",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "task:59",
+      "id": 365,
+      "ts": "2026-12-24T03:15:43+00:00"
+    },
+    {
+      "action": "task_failed",
+      "actor": "artisan",
+      "details": "{\"redacted\": true}",
+      "entity": "task:58",
+      "id": 364,
+      "ts": "2026-12-24T03:15:40+00:00"
+    },
+    {
+      "action": "task_created",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "task:58",
+      "id": 363,
+      "ts": "2026-12-24T03:12:49+00:00"
+    },
+    {
+      "action": "cycle_done",
+      "actor": "scout",
+      "details": "{\"redacted\": true}",
+      "entity": "scout:cycle",
+      "id": 362,
+      "ts": "2026-12-24T03:12:48+00:00"
+    },
+    {
+      "action": "deploy_ok",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-0310-1-t57",
+      "id": 361,
+      "ts": "2026-12-24T03:12:43+00:00"
+    },
+    {
+      "action": "deploy_started",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-0310-1-t57",
+      "id": 360,
+      "ts": "2026-12-24T03:12:42+00:00"
+    },
+    {
+      "action": "deploy_requested",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-0310-1-t57",
+      "id": 359,
+      "ts": "2026-12-24T03:12:42+00:00"
+    },
+    {
+      "action": "task_done",
+      "actor": "artisan",
+      "details": "{\"redacted\": true}",
+      "entity": "task:57",
+      "id": 358,
+      "ts": "2026-12-24T03:12:29+00:00"
+    },
+    {
+      "action": "cycle_done",
+      "actor": "scout",
+      "details": "{\"redacted\": true}",
+      "entity": "scout:cycle",
+      "id": 357,
+      "ts": "2026-12-24T03:11:56+00:00"
+    },
+    {
+      "action": "task_created",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "task:57",
+      "id": 356,
+      "ts": "2026-12-24T03:11:47+00:00"
+    },
+    {
+      "action": "deploy_ok",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-0240-2-t56",
+      "id": 355,
+      "ts": "2026-12-24T03:11:40+00:00"
+    },
+    {
+      "action": "deploy_started",
+      "actor": "anchor",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-0240-2-t56",
+      "id": 354,
+      "ts": "2026-12-24T03:11:39+00:00"
+    },
+    {
+      "action": "deploy_requested",
+      "actor": "steward",
+      "details": "{\"redacted\": true}",
+      "entity": "version:v-REQ-20261224-0240-2-t56",
+      "id": 353,
+      "ts": "2026-12-24T03:11:37+00:00"
+    }
+  ],
+  "latest_id": 552,
+  "next_before_id": 353,
+  "schema_version": 1
+}

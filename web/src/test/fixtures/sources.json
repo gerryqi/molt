@@ -1,0 +1,174 @@
+{
+  "cursors": {
+    "all:\"automated program repair\" AND all:\"LLM\"": "202612230801",
+    "all:\"prompt optimization\"": "202612221358",
+    "all:\"self-evolving\"": "202612231321",
+    "all:\"self-improving\" AND all:\"agent\"": "202612231759",
+    "all:\"self-modifying\" AND all:\"code\"": "202612220308"
+  },
+  "cursors_updated_at": "2026-12-24T14:48:17+08:00",
+  "cycles": [
+    {
+      "action": "cycle_done",
+      "dropped_by_rules": 0,
+      "dropped_duplicates": 0,
+      "error": "",
+      "fetched": 8,
+      "fresh": 0,
+      "id": 552,
+      "llm_called": false,
+      "per_source": {
+        "arxiv": {
+          "count": 0,
+          "errors": 0,
+          "throttled": 5
+        },
+        "github": {
+          "count": 8,
+          "errors": 0
+        }
+      },
+      "ts": "2026-12-24T10:16:15+00:00",
+      "written": 0
+    },
+    {
+      "action": "cycle_done",
+      "dropped_by_rules": 0,
+      "dropped_duplicates": 0,
+      "error": "",
+      "fetched": 8,
+      "fresh": 0,
+      "id": 546,
+      "llm_called": false,
+      "per_source": {
+        "arxiv": {
+          "count": 0,
+          "errors": 0,
+          "throttled": 5
+        },
+        "github": {
+          "count": 8,
+          "errors": 0
+        }
+      },
+      "ts": "2026-12-24T10:02:04+00:00",
+      "written": 0
+    },
+    {
+      "action": "cycle_done",
+      "dropped_by_rules": 0,
+      "dropped_duplicates": 0,
+      "error": "",
+      "fetched": 8,
+      "fresh": 0,
+      "id": 535,
+      "llm_called": false,
+      "per_source": {
+        "arxiv": {
+          "count": 0,
+          "errors": 0,
+          "throttled": 5
+        },
+        "github": {
+          "count": 8,
+          "errors": 0
+        }
+      },
+      "ts": "2026-12-24T09:50:55+00:00",
+      "written": 0
+    },
+    {
+      "action": "cycle_done",
+      "dropped_by_rules": 0,
+      "dropped_duplicates": 0,
+      "error": "",
+      "fetched": 8,
+      "fresh": 0,
+      "id": 530,
+      "llm_called": false,
+      "per_source": {
+        "arxiv": {
+          "count": 0,
+          "errors": 0,
+          "throttled": 5
+        },
+        "github": {
+          "count": 8,
+          "errors": 0
+        }
+      },
+      "ts": "2026-12-24T09:34:29+00:00",
+      "written": 0
+    },
+    {
+      "action": "cycle_done",
+      "dropped_by_rules": 0,
+      "dropped_duplicates": 0,
+      "error": "",
+      "fetched": 13,
+      "fresh": 0,
+      "id": 526,
+      "llm_called": false,
+      "per_source": {
+        "arxiv": {
+          "count": 5,
+          "errors": 0
+        },
+        "github": {
+          "count": 8,
+          "errors": 0
+        }
+      },
+      "ts": "2026-12-24T09:27:24+00:00",
+      "written": 0
+    },
+    {
+      "action": "cycle_done",
+      "dropped_by_rules": 0,
+      "dropped_duplicates": 0,
+      "error": "",
+      "fetched": 13,
+      "fresh": 0,
+      "id": 522,
+      "llm_called": false,
+      "per_source": {
+        "arxiv": {
+          "count": 5,
+          "errors": 0
+        },
+        "github": {
+          "count": 8,
+          "errors": 0
+        }
+      },
+      "ts": "2026-12-24T09:19:50+00:00",
+      "written": 0
+    }
+  ],
+  "injection_events": [],
+  "injection_scan_enabled": true,
+  "latest_cycle_ts": "2026-12-24T10:16:15+00:00",
+  "schema_version": 1,
+  "seen_count": 89,
+  "sources": [
+    {
+      "count": 0,
+      "errors": 0,
+      "name": "arxiv"
+    },
+    {
+      "count": 8,
+      "errors": 0,
+      "name": "github"
+    }
+  ],
+  "workspace": "self",
+  "github_watchlist": [
+    "SWE-agent/SWE-agent",
+    "Aider-AI/aider"
+  ],
+  "arxiv_queries": [
+    "all:\"self-evolving\"",
+    "all:\"prompt optimization\""
+  ]
+}

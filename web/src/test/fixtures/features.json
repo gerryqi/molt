@@ -1,0 +1,215 @@
+{
+  "items": [
+    {
+      "acceptance": [
+        "[redacted]",
+        "[redacted]",
+        "[redacted]"
+      ],
+      "deps": [],
+      "depth": 0,
+      "id": "F-001",
+      "parent": "",
+      "requirements": [
+        "REQ-20261224-0433-1",
+        "REQ-20261223-0907-3-s4",
+        "REQ-20261223-0907-3-s3",
+        "REQ-20261223-0907-3-s2",
+        "REQ-20261223-0907-3-s1",
+        "REQ-20261223-0907-3"
+      ],
+      "status": "deployed",
+      "title": "[redacted]"
+    },
+    {
+      "acceptance": [
+        "[redacted]",
+        "[redacted]",
+        "[redacted]"
+      ],
+      "deps": [
+        "F-001"
+      ],
+      "depth": 0,
+      "id": "F-002",
+      "parent": "",
+      "requirements": [
+        "REQ-20261224-0722-1",
+        "REQ-20261224-0713-2",
+        "REQ-20261224-0713-1",
+        "REQ-20261224-0645-3",
+        "REQ-20261224-0645-2",
+        "REQ-20261224-0645-1",
+        "REQ-20261224-1045-1",
+        "REQ-20261224-0240-3",
+        "REQ-20261224-0240-2",
+        "REQ-20261224-0237-3",
+        "REQ-20261224-0237-2",
+        "REQ-20261224-0237-1",
+        "REQ-20261224-1000-6",
+        "REQ-20261224-1000-5",
+        "REQ-20261224-1000-4",
+        "REQ-20261224-1000-3",
+        "REQ-20261224-1000-2",
+        "REQ-20261224-1000-1",
+        "REQ-20261223-1000-1"
+      ],
+      "status": "deployed",
+      "title": "[redacted]"
+    },
+    {
+      "acceptance": [
+        "[redacted]",
+        "[redacted]",
+        "[redacted]"
+      ],
+      "deps": [
+        "F-001"
+      ],
+      "depth": 0,
+      "id": "F-003",
+      "parent": "",
+      "requirements": [
+        "REQ-20261224-0310-2",
+        "REQ-20261224-0240-1",
+        "REQ-20261224-0234-2",
+        "REQ-20261224-0234-1",
+        "REQ-20261224-0230-2",
+        "REQ-20261224-0230-1",
+        "REQ-20261223-0907-1-s4",
+        "REQ-20261223-0907-1-s3",
+        "REQ-20261223-0907-1-s2",
+        "REQ-20261223-0907-1-s1",
+        "REQ-20261223-0907-1"
+      ],
+      "status": "deployed",
+      "title": "[redacted]"
+    },
+    {
+      "acceptance": [
+        "[redacted]",
+        "[redacted]",
+        "[redacted]"
+      ],
+      "deps": [
+        "F-001",
+        "F-003"
+      ],
+      "depth": 0,
+      "id": "F-004",
+      "parent": "",
+      "requirements": [
+        "REQ-20261224-0310-3",
+        "REQ-20261224-0310-1",
+        "REQ-20261224-0234-3"
+      ],
+      "status": "deployed",
+      "title": "[redacted]"
+    },
+    {
+      "acceptance": [
+        "[redacted]",
+        "[redacted]",
+        "[redacted]"
+      ],
+      "deps": [
+        "F-001"
+      ],
+      "depth": 0,
+      "id": "F-005",
+      "parent": "",
+      "requirements": [],
+      "status": "deployed",
+      "title": "[redacted]"
+    },
+    {
+      "acceptance": [
+        "[redacted]",
+        "[redacted]",
+        "[redacted]"
+      ],
+      "deps": [
+        "F-001",
+        "F-002"
+      ],
+      "depth": 0,
+      "id": "F-006",
+      "parent": "",
+      "requirements": [],
+      "status": "deployed",
+      "title": "[redacted]"
+    },
+    {
+      "acceptance": [
+        "[redacted]",
+        "[redacted]",
+        "[redacted]"
+      ],
+      "deps": [
+        "F-003",
+        "F-006"
+      ],
+      "depth": 0,
+      "id": "F-007",
+      "parent": "",
+      "requirements": [
+        "REQ-20261224-0230-3",
+        "REQ-20261223-0907-2-s4",
+        "REQ-20261223-0907-2-s3",
+        "REQ-20261223-0907-2-s2",
+        "REQ-20261223-0907-2-s1",
+        "REQ-20261223-0907-2"
+      ],
+      "status": "building",
+      "title": "[redacted]"
+    },
+    {
+      "acceptance": [
+        "[redacted]",
+        "[redacted]",
+        "[redacted]"
+      ],
+      "deps": [
+        "F-006"
+      ],
+      "depth": 0,
+      "id": "F-008",
+      "parent": "",
+      "requirements": [],
+      "status": "seed",
+      "title": "[redacted]"
+    },
+    {
+      "acceptance": [
+        "[redacted]",
+        "[redacted]"
+      ],
+      "deps": [
+        "F-006",
+        "F-007"
+      ],
+      "depth": 0,
+      "id": "F-009",
+      "parent": "",
+      "requirements": [],
+      "status": "seed",
+      "title": "[redacted]"
+    },
+    {
+      "acceptance": [
+        "[redacted]",
+        "[redacted]"
+      ],
+      "deps": [
+        "F-001"
+      ],
+      "depth": 0,
+      "id": "F-010",
+      "parent": "",
+      "requirements": [],
+      "status": "deployed",
+      "title": "[redacted]"
+    }
+  ],
+  "schema_version": 1
+}

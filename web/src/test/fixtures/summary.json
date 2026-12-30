@@ -1,0 +1,165 @@
+{
+  "audit_valid": true,
+  "budget": {
+    "failure_classes": {},
+    "llm": {
+      "calls": 26,
+      "end_reason": "",
+      "exhausted": false,
+      "max_calls": 60,
+      "remaining": 34,
+      "state_file": "llm_budget_20261224.json"
+    },
+    "sources": {
+      "any_cooldown": false,
+      "any_exhausted": true,
+      "sources": {
+        "arxiv": {
+          "calls": 10,
+          "cooldown_remaining": 0,
+          "cooling_down": false,
+          "errors": 0,
+          "exhausted": true,
+          "limit": 10,
+          "remaining": 0,
+          "throttled": 0
+        },
+        "github": {
+          "calls": 24,
+          "cooldown_remaining": 0,
+          "cooling_down": false,
+          "errors": 0,
+          "exhausted": false,
+          "limit": 30,
+          "remaining": 6,
+          "throttled": 0
+        }
+      }
+    }
+  },
+  "counts": {
+    "knowledge": 123,
+    "requirements": {
+      "deployed": 41,
+      "split": 4
+    },
+    "tasks": {
+      "failed": 15,
+      "merged": 40,
+      "rejected": 13,
+      "superseded": 10
+    }
+  },
+  "generated_at": "2026-12-24T18:17:29+08:00",
+  "ledger_schema_version": 7,
+  "meta": {
+    "active_version": "v1.1.0",
+    "deploy_failed": "",
+    "halt_reason": "",
+    "halt_since": "",
+    "halted": false,
+    "pending_version": "",
+    "previous_version": "v-20261224-f2-3-1"
+  },
+  "product_version": "1.5.0",
+  "recent_events": [
+    {
+      "action": "cycle_done",
+      "actor": "scout",
+      "entity": "scout:cycle",
+      "id": 552,
+      "summary": "[redacted]",
+      "ts": "2026-12-24T10:16:15+00:00"
+    },
+    {
+      "action": "role_restart",
+      "actor": "anchor",
+      "entity": "role:artisan",
+      "id": 551,
+      "summary": "[redacted]",
+      "ts": "2026-12-24T10:16:11+00:00"
+    },
+    {
+      "action": "role_restart",
+      "actor": "anchor",
+      "entity": "role:steward",
+      "id": 550,
+      "summary": "[redacted]",
+      "ts": "2026-12-24T10:16:11+00:00"
+    },
+    {
+      "action": "role_restart",
+      "actor": "anchor",
+      "entity": "role:scout",
+      "id": 549,
+      "summary": "[redacted]",
+      "ts": "2026-12-24T10:16:11+00:00"
+    },
+    {
+      "action": "operator_start",
+      "actor": "admin",
+      "entity": "molt:loop",
+      "id": 548,
+      "summary": "[redacted]",
+      "ts": "2026-12-24T10:16:11+00:00"
+    },
+    {
+      "action": "operator_stop",
+      "actor": "admin",
+      "entity": "molt:loop",
+      "id": 547,
+      "summary": "[redacted]",
+      "ts": "2026-12-24T10:13:45+00:00"
+    },
+    {
+      "action": "cycle_done",
+      "actor": "scout",
+      "entity": "scout:cycle",
+      "id": 546,
+      "summary": "[redacted]",
+      "ts": "2026-12-24T10:02:04+00:00"
+    },
+    {
+      "action": "role_restart",
+      "actor": "anchor",
+      "entity": "role:artisan",
+      "id": 545,
+      "summary": "[redacted]",
+      "ts": "2026-12-24T10:02:00+00:00"
+    }
+  ],
+  "roles": {
+    "artisan": {
+      "activity": {
+        "age": 1.6,
+        "detail": "",
+        "doing": "[redacted]",
+        "phase": "idle"
+      },
+      "heartbeat_age": 1.7,
+      "online": true
+    },
+    "scout": {
+      "activity": {
+        "age": 73.9,
+        "detail": "[redacted]",
+        "doing": "[redacted]",
+        "phase": "sleeping"
+      },
+      "heartbeat_age": 4.7,
+      "online": true
+    },
+    "steward": {
+      "activity": {
+        "age": 1.6,
+        "detail": "",
+        "doing": "[redacted]",
+        "phase": "idle"
+      },
+      "heartbeat_age": 1.7,
+      "online": true
+    }
+  },
+  "schema_version": 1,
+  "server_time": 1798107449
+}
