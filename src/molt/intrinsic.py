@@ -254,22 +254,68 @@ DETECTORS = (
     detect_deploy_instability,
 )
 
+# Filled on each build_intrinsic_drafts() call so callers/tests can observe which
+# telemetry signals were dropped by the validity filter and why.
+LAST_FILTERED: list[dict[str, Any]] = []
+
+
+def validate_intrinsic_draft(draft: dict[str, Any]) -> tuple[bool, str]:
+    """Apply the same card-size/path/symbol rules used for LLM-generated drafts.
+
+    Intrinsic detectors are deterministic and bypass the LLM planner, so without
+    this gate they can emit oversized cards (3+ acceptance/change points) or cards
+    pointing at non-writable paths like docs/, which can never pass the candidate
+    sandbox and would loop through the queue forever.
+    """
+    from . import planner
+
+    acceptance = [str(item).strip() for item in (draft.get("acceptance") or []) if str(item).strip()]
+    change_points = [
+        str(item).strip() for item in (draft.get("change_points") or []) if str(item).strip()
+    ]
+    if not str(draft.get("title") or "").strip() or not acceptance:
+        return False, "missing_acceptance"
+    reasons: list[str] = []
+    if planner._size_over_limit(acceptance, change_points):
+        reasons.append("size_over_limit")
+    reasons.extend(planner._path_rule_reasons(acceptance, change_points, planner._frozen_basenames()))
+    if reasons:
+        return False, ",".join(reasons)
+    if not planner.validate_draft("\n".join(acceptance + change_points)):
+        detail = planner.LAST_REJECTED[-1] if planner.LAST_REJECTED else {}
+        reason = str(detail.get("reason", "") or "invalid_draft")
+        return False, f"invalid_path_or_symbol:{reason}"
+    return True, ""
+
 
 def build_intrinsic_drafts(ledger: Any, state_dir: Path, now: float | None = None) -> list[dict[str, Any]]:
-    """Run all detectors; return deduplicated drafts and record fingerprints.
+    """Run all detectors; return deduplicated, validated drafts and record fingerprints.
 
     The caller (scout) persists the drafts through the same write path used for
     introspect cards, so injection scan / scoring / audit all apply unchanged.
+    Drafts that fail the shared size/path/symbol validator are dropped and listed
+    in ``LAST_FILTERED`` instead of entering the requirement queue.
     """
     now = time.time() if now is None else float(now)
     seen = _load_seen(Path(state_dir))
     fired: list[dict[str, Any]] = []
+    LAST_FILTERED.clear()
     for detect in DETECTORS:
         try:
             found = detect(ledger, now)
         except Exception:
             continue
         for fp, draft in found:
+            valid, filter_reason = validate_intrinsic_draft(draft)
+            if not valid:
+                LAST_FILTERED.append(
+                    {
+                        "fingerprint": fp,
+                        "title": str(draft.get("title", "")),
+                        "reason": filter_reason,
+                    }
+                )
+                continue
             last = seen.get(fp)
             if last is not None and now - last < REARM_SECONDS:
                 continue
