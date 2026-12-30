@@ -1,8 +1,10 @@
-# Molt
+# Molt — Self-Evolving AI Agent Framework (RSI)
 
 English | [简体中文](README.zh-CN.md)
 
-Molt Creator is a self-evolution (RSI) framework starting from a seed, collaborating through a shared knowledge base, with AI autonomously researching and developing and humans verifying, self-iterating or incubating new systems to achieve replication and mutation.
+**Molt** is an open-source **self-evolving AI agent framework** for **recursive self-improvement (RSI)**. Starting from a seed and a shared knowledge base, autonomous LLM agents research arXiv/GitHub, plan requirements, write and test code, review changes, deploy verified versions, and roll back failures — while humans stay in control through explicit verification gates. The same loop can evolve Molt itself or **incubate new agent-built projects (Nova)** from a seed.
+
+Keywords: self-evolving agents · recursive self-improvement (RSI) · autonomous coding agent · LLM orchestration · multi-agent systems · agentic AI · project incubation · Python · FastAPI · Next.js
 
 Current version: **1.6.1**. See [CHANGELOG.md](CHANGELOG.md) and [docs/MILESTONES.md](docs/MILESTONES.md).
 
@@ -19,6 +21,23 @@ Current version: **1.6.1**. See [CHANGELOG.md](CHANGELOG.md) and [docs/MILESTONE
 The **Ledger** (`state/ledger.sqlite`, WAL) stores requirements, tasks (with leases), artifacts,
 knowledge, a hash-chained `events` audit log, seen ids, seeds, feature nodes and meta
 (active/previous/pending versions, heartbeats, role activity, idle-halt state).
+
+## Features
+
+- **Self-evolving loop**: Scout → Steward → Artisan → Anchor, driven by LLM planning, autonomous code generation, test execution and review.
+- **Verification-first self-modification**: frozen kernel, sandboxed candidate edits, red-line checks, hidden audit gates and deployment snapshots with automatic rollback.
+- **Recursive self-improvement (RSI)**: every merged change becomes a versioned snapshot; the next cycle can build on it.
+- **Project incubation (Nova)**: seed a new project and let the same loop grow, review, deploy and graduate it.
+- **Auditable by design**: a hash-chained SQLite Ledger records requirements, tasks, artifacts, knowledge, events and heartbeats.
+- **Bilingual web console**: Next.js + FastAPI dashboard with zh-CN/en i18n, role controls, version rollback and hot settings.
+- **Minimal footprint**: the core runs on the Python standard library; the dashboard adds FastAPI and Next.js.
+
+## Use cases
+
+- Autonomous coding agent and LLM agent framework experiments
+- Recursive self-improvement (RSI) research and safe self-modifying systems
+- Multi-agent orchestration, evaluation and verification testbeds
+- Bootstrapping small software projects from a human seed (incubation)
 
 ## Quickstart
 
@@ -85,6 +104,26 @@ web/                 Next.js console (zh-CN default, en optional); static export
 PYTHONPATH=src python -m unittest discover -s tests          # 43 tests
 PYTHONPATH=src python -m unittest discover -s tests/auto     # 115 tests (candidate-written)
 ```
+
+## FAQ
+
+### What is a self-evolving AI agent?
+A self-evolving AI agent is an LLM-driven system that can improve its own code or behaviour in a closed loop: it discovers or receives goals, plans work, writes and tests code, reviews the result, deploys it, and learns from failures — with human-defined safety and verification gates.
+
+### What is recursive self-improvement (RSI)?
+Recursive self-improvement (RSI) is the process where a system's improvements are themselves produced by the system and then become the basis for the next round of improvements. Molt implements RSI with versioned snapshots, verification gates, regression baselines and rollback so every iteration is auditable and reversible.
+
+### How is Molt different from AutoGPT, CrewAI, or OpenHands?
+Molt is not a general-purpose chat-agent builder. It is a closed-loop **self-evolving coding and incubation framework** focused on safely modifying its own repository and shipping verified versions: frozen kernel boundaries, sandboxed worktrees, hidden audit gates, regression guards, deployment snapshots, rollback and a hash-chained ledger are built into the loop.
+
+### Can Molt build new projects from a seed?
+Yes. The Nova incubation mode seeds a fresh workspace with a goal, runs the same Scout/Steward/Artisan loop on that workspace, and graduates the project when its acceptance tests pass.
+
+### What stack does Molt use?
+Python 3.11+ (standard library core), FastAPI, SQLite (WAL), Next.js/React/TypeScript for the web console, and any OpenAI-compatible JSON LLM endpoint.
+
+### Is Molt open source?
+Yes, Molt is released under the MIT License.
 
 ## Red lines
 
