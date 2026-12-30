@@ -8,6 +8,9 @@ Chinese version: [CHANGELOG.zh-CN.md](CHANGELOG.zh-CN.md)
 ## [Unreleased]
 
 ### Added
+- `install.sh`: one-command local installer (auto-detects Python >= 3.11, creates a virtualenv,
+  installs Molt with the dashboard extra and optional `--dev`/`--web` flags, prepares `.env`, and
+  prints next steps); README install section updated.
 - Graduated incubating workspaces can be reopened for more incubation (workshop Start button on
   graduated rows -> `workshop.start` -> `nova.reopen`, clearing the stop flag/heartbeat and
   auditing `nova_reopened`), so operator feed and new inspiration can drive another round.

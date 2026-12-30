@@ -8,6 +8,18 @@ Keywords: self-evolving agents · recursive self-improvement (RSI) · autonomous
 
 Current version: **1.6.1**. See [CHANGELOG.md](CHANGELOG.md) and [docs/MILESTONES.md](docs/MILESTONES.md).
 
+## Install
+
+One-command setup (Linux / macOS / Git Bash on Windows):
+
+```bash
+./install.sh          # create .venv, install Molt + dashboard extra, copy .env.example -> .env
+./install.sh --dev    # also install dev tooling (ruff, mypy)
+./install.sh --web    # also build the Next.js console into web/out (Node.js >= 20.9)
+```
+
+Environment overrides: `MOLT_PYTHON` (interpreter), `MOLT_VENV` (virtualenv path), `MOLT_PIP_INDEX_URL` (pip index, defaults to the Tsinghua PyPI mirror). You can also follow the manual quickstart below.
+
 ## Roles
 
 | Role | Process | What it does |

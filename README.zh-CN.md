@@ -8,6 +8,18 @@
 
 当前版本：**1.6.1**。见 [CHANGELOG.zh-CN.md](CHANGELOG.zh-CN.md) 与 [docs/MILESTONES.md](docs/MILESTONES.md)。
 
+## 安装
+
+一键安装（Linux / macOS / Windows Git Bash）：
+
+```bash
+./install.sh          # 创建 .venv、安装 Molt 与 dashboard 依赖、复制 .env.example -> .env
+./install.sh --dev    # 同时安装开发工具（ruff、mypy）
+./install.sh --web    # 同时构建 Next.js 控制台到 web/out（需要 Node.js >= 20.9）
+```
+
+可用环境变量覆盖：`MOLT_PYTHON`（Python 解释器）、`MOLT_VENV`（虚拟环境路径）、`MOLT_PIP_INDEX_URL`（pip 源，默认清华 PyPI 镜像）。也可以按下方「快速开始」手动安装。
+
 ## 角色
 
 | 角色 | 进程 | 职责 |
