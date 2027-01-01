@@ -22,6 +22,9 @@ EXPECTED_FROZEN = {
     "src/molt/config.py",
     "src/molt/llm.py",
     "src/molt/sandbox.py",
+    "src/molt/proof_gate.py",
+    "src/molt/reviewers.py",
+    "src/molt/repeat_failures.py",
 }
 EXPECTED_EDITABLE = {
     "src/molt/scout.py",

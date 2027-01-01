@@ -33,6 +33,9 @@ SELF_FROZEN: tuple[str, ...] = (
     "src/molt/config.py",
     "src/molt/llm.py",
     "src/molt/sandbox.py",
+    "src/molt/proof_gate.py",
+    "src/molt/reviewers.py",
+    "src/molt/repeat_failures.py",
 )
 SELF_EDITABLE: tuple[str, ...] = (
     "src/molt/scout.py",
