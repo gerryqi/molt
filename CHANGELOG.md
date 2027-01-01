@@ -8,6 +8,13 @@ Chinese version: [CHANGELOG.zh-CN.md](CHANGELOG.zh-CN.md)
 ## [Unreleased]
 
 ### Added
+- Behavior proof gate: a test the loop adds under the auto-test directory must fail on the base commit
+  before it can support a merge; a test that already passes on base is rejected as no proof, and
+  git/environment failures skip the gate instead of blocking the merge.
+- Independent second-opinion review: a satisfied first verdict is cross-checked by a separate reviewer
+  focused on safety and maintainability; an unavailable reviewer or an exhausted budget never blocks a merge.
+- Repeated-failure dispatch hints: when the same failure class repeats inside a week, the next task
+  brief carries a fixed countermeasure line (informational only, never a gate).
 - arXiv RSS listing source `fetch_arxiv_rss`: fetches `https://rss.arxiv.org/rss/cs.AI` without
   spending search-API quota, normalizes `external_id` to `arxiv:<base-id>`, caps summaries at 1200
   chars, records source errors without raising, and is merged into `collect_world` (deduped by
