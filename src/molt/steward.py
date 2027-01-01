@@ -51,6 +51,11 @@ STEWARD_PLAN_SYSTEM = (
     "只返回一个 JSON 对象：{\"brief\": \"给执行者的中文简报：要做什么、改哪个文件/函数、测试怎么写、注意什么\"}。\n"
     "要求：具体、简短（<=200字），严格遵循需求卡的验收标准，不要扩大范围；"
     "工单必须是最小一步：最多改 2 个文件、总改动 ≤150 行、只新增 1 个 tests/auto/test_*.py 测试文件，若需求偏大只做最小可验收切片。\n"
+    "Web 类工单（涉及 web/ 路径）：最多 5 个文件（组件、组件测试、web/src/i18n/zh-CN.json、en.json）、总改动 ≤260 行；"
+    "新增测试放 web/src/components/<Name>.test.tsx（vitest + @testing-library/react，照现有 *.test.tsx 写法："
+    "`import { renderApp } from \"@/test/render\"`、`import { server } from \"@/test/server\"`）；"
+    "JSX 里不得写任何中文/英文文案字面量，一律 `const { t } = useI18n()` + `t(\"dot.key\")`，并在 zh-CN.json 与 en.json 同时加同一个 key；"
+    "不得新增 npm 依赖、不得改 web/package.json、web 配置、web/e2e、web/src/test、既有 *.test.tsx、登录/用户/菜单页面。\n"
     "路径对齐：" + sandbox.PATH_RULE_TEXT + " 若需求卡验收标准点名了不允许的路径，简报里改写成允许路径下的等价实现并说明。"
 )
 
@@ -59,6 +64,8 @@ STEWARD_SPLIT_SYSTEM = (
     "拆解规则：每个小步必须是单步小改动——最多 2 个改动点、最多 2 条可测试验收标准、总改动 ≤150 行、"
     "只新增 1 个 tests/auto/test_*.py 测试文件、只依赖标准库与项目现有代码；小步之间按先后顺序排列；"
     "不能把同一条验收标准原样留给多个小步；每个小步都能单独测试通过并单独上线。\n"
+    "Web 类小步（涉及 web/ 路径）：新增测试放 web/src/components/<Name>.test.tsx，文案一律 t(\"key\") 且两个 i18n 字典同时加 key；"
+    "不得新增 npm 依赖、不得改 web/package.json、web 配置、web/e2e、web/src/test、既有 *.test.tsx、登录/用户/菜单页面。\n"
     "路径对齐：" + sandbox.PATH_RULE_TEXT + " 小步的验收标准不得要求 evaluation/、docs/、scripts/ 等不可写路径，"
     "若验收标准要求修改不可写路径，必须改写成 " + _PROFILE.new_file_globs[0] + " 或 " + _PROFILE.new_file_globs[1] + " 下的等价可测试行为。\n"
     "只返回一个 JSON 对象：\n"

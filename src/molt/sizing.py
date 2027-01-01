@@ -15,7 +15,8 @@ MAX_FILES = 2
 MAX_LINES = 150
 
 SIZE_RED_LINE = (
-    "规模红线：单步可完成——最多 2 个改动点 / ≤150 行改动 / 只新增 1 个 tests/auto/test_*.py；超过就先拆小"
+    "规模红线：单步可完成——最多 2 个改动点 / ≤150 行改动 / 只新增 1 个 tests/auto/test_*.py"
+    "（Web 任务：1 个 web/src/components/*.test.tsx + 两个 i18n 字典）；超过就先拆小"
 )
 SPLIT_SOURCE_PREFIX = "split:"
 
