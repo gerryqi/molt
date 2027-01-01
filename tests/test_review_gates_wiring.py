@@ -73,24 +73,25 @@ class _Case(unittest.TestCase):
             "summary": "satisfied",
             "items": [{"id": "E1", "artifact": "tests.log", "quote": "OK ran 3 tests"}],
         }
-        started = [
+        patchers = [
             mock.patch.object(
                 steward.sandbox, "run_checks", return_value={"ok": True, "output": TEST_OUTPUT, "step": "tests"}
-            ).start(),
-            mock.patch.object(steward.sandbox, "git", return_value=SimpleNamespace(stdout=SRC_DIFF)).start(),
-            mock.patch.object(steward.sandbox, "git_ok", return_value="abc1234").start(),
-            mock.patch.object(steward.sandbox, "snapshot_src").start(),
-            mock.patch.object(steward.sandbox, "remove_worktree").start(),
-            mock.patch.object(steward.sandbox, "set_activity").start(),
-            mock.patch.object(steward, "review_with_llm", return_value=ok_verdict).start(),
-            mock.patch.object(steward, "create_task_for_requirement").start(),
-            mock.patch.object(steward, "consume_daily", return_value=True).start(),
+            ),
+            mock.patch.object(steward.sandbox, "git", return_value=SimpleNamespace(stdout=SRC_DIFF)),
+            mock.patch.object(steward.sandbox, "git_ok", return_value="abc1234"),
+            mock.patch.object(steward.sandbox, "snapshot_src"),
+            mock.patch.object(steward.sandbox, "remove_worktree"),
+            mock.patch.object(steward.sandbox, "set_activity"),
+            mock.patch.object(steward, "review_with_llm", return_value=ok_verdict),
+            mock.patch.object(steward, "create_task_for_requirement"),
+            mock.patch.object(steward, "consume_daily", return_value=True),
+            mock.patch.object(steward, "proof_gate"),
+            mock.patch.object(steward, "reviewers"),
         ]
-        proof_mod = mock.patch.object(steward, "proof_gate").start()
-        reviewers_mod = mock.patch.object(steward, "reviewers").start()
-        started.extend([proof_mod, reviewers_mod])
-        for handle in started:
-            self.addCleanup(handle.stop)
+        for patcher in patchers:
+            self.addCleanup(patcher.stop)
+        mocks = [patcher.start() for patcher in patchers]
+        proof_mod, reviewers_mod = mocks[9], mocks[10]
         proof_mod.check.return_value = proof
         reviewers_mod.second_opinion.return_value = second or {
             "available": True,
@@ -98,10 +99,10 @@ class _Case(unittest.TestCase):
             "summary": "ok",
             "concerns": [],
         }
-        llm = started[6]
+        llm = mocks[6]
         logs: list[str] = []
         outcome = steward.review_task(self.settings, self.settings.repo_root, self.led, task, client=None, log=logs.append)
-        return outcome, logs, {"llm": llm, "proof": proof_mod, "reviewers": reviewers_mod, "create": started[7]}
+        return outcome, logs, {"llm": llm, "proof": proof_mod, "reviewers": reviewers_mod, "create": mocks[7]}
 
 
 class ProofGateWiringTest(_Case):
