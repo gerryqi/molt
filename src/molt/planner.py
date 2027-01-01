@@ -133,12 +133,13 @@ def validate_draft(draft: str) -> bool:
     if web_task:
         repo_root = Path(__file__).resolve().parents[2]
         for rel in _WEB_PATH_RE.findall(text):
+            rel = "/".join(part.rstrip(" .") for part in rel.split("/"))
             new_ok = any(pattern.match(rel) for pattern in _PROFILE.compiled_new_file())
             existing = (repo_root / rel).is_file()
-            readonly_hit = any(p.search(rel) for p in _PROFILE.compiled_readonly())
+            readonly_hit = sandbox.is_readonly_path(rel)
             blocked = (
-                rel.startswith(_PROFILE.protected_prefixes)
-                or rel in sandbox.FROZEN_FILES
+                sandbox.is_protected_path(rel)
+                or sandbox.is_frozen_path(rel)
                 or (readonly_hit and (existing or not new_ok))
             )
             if blocked or not (new_ok or existing):

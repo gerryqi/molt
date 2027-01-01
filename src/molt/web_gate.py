@@ -30,7 +30,7 @@ from . import runtime_settings, sandbox
 CJK_RE = re.compile(r"[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]")
 T_CALL_RE = re.compile(r"""\bt\(\s*["']([A-Za-z0-9_.-]+)["']""")
 I18N_FILES = ("web/src/i18n/zh-CN.json", "web/src/i18n/en.json")
-MAX_ADDED_TESTS = 4
+MAX_ADDED_TESTS = 8  # a 5-file candidate budget can add at most 5 test files
 TIMEOUT_LINT = 180
 TIMEOUT_TYPECHECK = 180
 TIMEOUT_VITEST = 240
@@ -261,11 +261,25 @@ def base_fail_check(repo: Path, worktree: Path, base_sha: str, test_files: list[
     except Exception as exc:
         return {"ok": True, "skipped": f"{type(exc).__name__}: {exc}"}
     finally:
+        link = base_tree / "web" / "node_modules"
+        try:
+            if link.is_symlink():
+                os.unlink(link)
+            elif link.exists() and os.name == "nt":
+                subprocess.run(["cmd", "/c", "rmdir", str(link)], capture_output=True, text=True, timeout=GIT_TIMEOUT)
+        except Exception:
+            pass
         try:
             if base_tree.exists():
                 _git(repo, "worktree", "remove", "--force", str(base_tree))
+        except Exception:
+            pass
+        try:
             if base_tree.exists():
                 shutil.rmtree(base_tree, ignore_errors=True)
+        except Exception:
+            pass
+        try:
             _git(repo, "worktree", "prune")
         except Exception:
             pass

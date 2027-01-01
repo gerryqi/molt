@@ -67,6 +67,21 @@ class WebPolicyTest(unittest.TestCase):
         for path in ("web/package.json", "web/src/components/LoginView.tsx", "web/src/i18n/index.tsx"):
             self.assertIn(path, workspace.SELF_FROZEN)
 
+    def test_case_and_trailing_dot_variants_do_not_bypass_the_policy(self):
+        variants = (
+            "web/src/app/Login/page.tsx",
+            "web/src/app/Menus/page.tsx",
+            "web/src/components/loginview.tsx",
+            "web/src/lib/authcontext.tsx",
+            "web/src/i18n/Index.tsx",
+            "web/src/components/OpsView.Test.tsx",
+            "web/src/components/LoginView.tsx.",
+            "web/src/app/login./page.tsx",
+        )
+        for path in variants:
+            with self.assertRaises(sandbox.RuleError, msg=path):
+                sandbox._check_path(path, is_new=False)
+
 
 if __name__ == "__main__":
     unittest.main()

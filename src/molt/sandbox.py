@@ -92,25 +92,50 @@ def remove_worktree(repo: Path, worktree: Path, branch: str = "") -> None:
 # --- applying candidate edits with rules --------------------------------------
 
 
+_FROZEN_LOWER = frozenset(p.lower() for p in FROZEN_FILES)
+
+
+def _norm_lower(path: str) -> str:
+    return str(path or "").replace("\\", "/").strip().lower()
+
+
+def is_frozen_path(path: str) -> bool:
+    """Case-insensitive frozen-file check (NTFS / macOS resolve paths case-insensitively)."""
+    return _norm_lower(path) in _FROZEN_LOWER
+
+
+def is_protected_path(path: str) -> bool:
+    """Case-insensitive protected-prefix check."""
+    low = _norm_lower(path)
+    return any(low.startswith(str(prefix).lower()) for prefix in (PROFILE.protected_prefixes or ()))
+
+
+def is_readonly_path(path: str) -> bool:
+    """Case-insensitive read-only pattern check (existing *.test.* / *.spec.* files)."""
+    low = _norm_lower(path)
+    return any(p.search(low) for p in PROFILE.compiled_readonly())
+
+
 def _check_path(path: str, is_new: bool) -> None:
     if not path or path.startswith("/") or ".." in Path(path).parts or "\\" in path:
         raise RuleError(f"invalid path: {path!r}")
+    if any(part != part.rstrip(" .") for part in Path(path).parts):
+        raise RuleError(f"invalid path (trailing dot or space): {path!r}")
     auto_ok = bool(PROFILE.auto_exception) and path.startswith(PROFILE.auto_exception)
-    if path in FROZEN_FILES or path.startswith(PROFILE.protected_prefixes):
+    if is_frozen_path(path) or is_protected_path(path):
         if not auto_ok:
             raise RuleError(f"path is frozen: {path}")
-    if not is_new:
-        for readonly in PROFILE.compiled_readonly():
-            if readonly.search(path):
-                raise RuleError(f"path is read-only: {path}")
+    if not is_new and is_readonly_path(path):
+        raise RuleError(f"path is read-only: {path}")
     if is_new:
         if not any(pattern.match(path) for pattern in NEW_FILE_PATTERNS):
             raise RuleError(f"new file path not allowed: {path}")
-        if path in FROZEN_FILES:
+        if is_frozen_path(path):
             raise RuleError(f"path is frozen: {path}")
     elif path not in EDITABLE_FILES and not auto_ok:
         pattern_ok = any(pattern.match(path) for pattern in NEW_FILE_PATTERNS)
-        prefix_ok = any(path.startswith(prefix) for prefix in PROFILE.editable_prefixes)
+        low = _norm_lower(path)
+        prefix_ok = any(low.startswith(str(prefix).lower()) for prefix in PROFILE.editable_prefixes)
         if not (PROFILE.mode != "self" and pattern_ok) and not prefix_ok:
             raise RuleError(f"path is not editable: {path}")
     lowered = path.lower()

@@ -201,5 +201,47 @@ class CheckOrchestrationTest(unittest.TestCase):
             self.assertIs(led.events[-1][3]["node_ran"], False)
 
 
+class BaseFailCheckTest(unittest.TestCase):
+    def test_no_new_tests_is_skipped(self):
+        out = web_gate.base_fail_check(Path("."), Path("."), "abc", [])
+        self.assertTrue(out["ok"])
+        self.assertIn("skipped", out)
+
+    def test_bad_git_state_skips_instead_of_blocking(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "web/src/components").mkdir(parents=True)
+            (root / "web/src/components/X.test.tsx").write_text("expect(1).toBe(1);\n", encoding="utf-8")
+            out = web_gate.base_fail_check(root, root, "not-a-sha", ["web/src/components/X.test.tsx"])
+            self.assertTrue(out["ok"])
+            self.assertTrue(out.get("skipped"))
+
+
+class NodeFailureRejectsTest(unittest.TestCase):
+    def test_node_gate_failure_rejects_the_candidate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "web/src/components").mkdir(parents=True)
+            (root / "web/src/i18n").mkdir(parents=True)
+            (root / "web/src/components/CostView.tsx").write_text('const x = t("a.b");\n', encoding="utf-8")
+            (root / "web/src/i18n/zh-CN.json").write_text(json.dumps({"a.b": "甲"}, ensure_ascii=False), encoding="utf-8")
+            (root / "web/src/i18n/en.json").write_text(json.dumps({"a.b": "A"}), encoding="utf-8")
+            led = _Led()
+            clean = '+++ b/web/src/components/CostView.tsx\n+  const x = t("a.b");\n'
+            git_patch = mock.patch.object(web_gate.sandbox, "git", return_value=SimpleNamespace(stdout="", returncode=0))
+            node_available = mock.patch.object(web_gate, "node_available", return_value=(True, ""))
+            node_checks = mock.patch.object(
+                web_gate,
+                "node_checks",
+                return_value={"ran": True, "ok": False, "results": {"typecheck": {"ok": False, "output": "TS2322"}}, "built_out": ""},
+            )
+            for patcher in (git_patch, node_available, node_checks):
+                self.addCleanup(patcher.stop)
+                patcher.start()
+            report = web_gate.check(led, root, {"id": 5}, "auto/task-5", root, clean)
+            self.assertFalse(report["ok"])
+            self.assertEqual(report["reason"], "web node gate failed: typecheck")
+
+
 if __name__ == "__main__":
     unittest.main()

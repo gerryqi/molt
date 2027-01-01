@@ -42,7 +42,7 @@ sqlite3 state/ledger.sqlite "select ts, details_json from events where action in
 
 ```bash
 curl -s -X PUT http://127.0.0.1:8899/api/v1/settings -H 'Content-Type: application/json' \
-  -b cookies.txt -d '{"web.node_gate": false}'
+  -b cookies.txt -d '{"updates": {"web.node_gate": false}}'
 ```
 
 ## 4. 回退一次 web 改动

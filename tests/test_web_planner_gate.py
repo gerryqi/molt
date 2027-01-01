@@ -26,6 +26,7 @@ class WebDraftGateTest(unittest.TestCase):
             "修改 `web/src/components/OpsView.test.tsx` 的断言",
             "修改 `web/src/app/users/page.tsx` 的用户列表",
             "修改 `web/src/i18n/index.tsx` 的 t 实现",
+            "修改 `web/src/app/Login/page.tsx` 的登录页",
         )
         for draft in cases:
             planner.LAST_REJECTED.clear()

@@ -645,6 +645,15 @@ def review_task(
             web_report = web_gate.check(led, repo, task, branch, worktree, diff_text or "", log=log)
         except Exception as exc:
             log(f"[steward] web gate skipped for task #{task['id']}: {type(exc).__name__}: {exc}")
+            try:
+                led.audit(
+                    "steward",
+                    "web_gate_error",
+                    f"task:{task['id']}",
+                    {"error": f"{type(exc).__name__}: {exc}"[:200]},
+                )
+            except Exception:
+                pass
             web_report = None
     web_reason = str((web_report or {}).get("reason", "")) if web_report and not web_report.get("ok", True) else ""
     if guard_markers:
