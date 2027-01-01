@@ -8,6 +8,8 @@ Chinese version: [CHANGELOG.zh-CN.md](CHANGELOG.zh-CN.md)
 ## [Unreleased]
 
 ### Added
+- Task detail now lists the gate evidence recorded for that task (proof gate, web gate, second opinion)
+  and the summary exposes 7-day per-gate ran/rejected counters.
 - The self-evolution loop can now change the web console (components, lib, app routes, i18n dictionaries) behind
   static i18n/CJK/test-shape gates, an optional node gate (lint, typecheck, vitest, next build, first-load budget)
   and a base-fail proof for new web tests; console config, auth pages, existing tests and e2e stay frozen, and the
