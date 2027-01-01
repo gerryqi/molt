@@ -630,5 +630,6 @@
   "tasks.gate.ok": "passed",
   "tasks.gate.rejected": "rejected",
   "tasks.gate.skipped": "skipped",
-  "overview.gates.title": "Gates (7 days, rejected/total)"
+  "overview.gates.title": "Gates (7 days, rejected/total)",
+  "failureClass.gate_rejected": "Gate rejection"
 }

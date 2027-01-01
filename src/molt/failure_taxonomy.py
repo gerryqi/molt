@@ -10,6 +10,7 @@ FAILURE_CLASSES = (
     "tests_failed",
     "model_truncated",
     "rules_rejected",
+    "gate_rejected",
     "review_rejected",
     "budget_exhausted",
     "deploy_failed",
@@ -80,6 +81,21 @@ _RULES: tuple[tuple[str, tuple[str, ...]], ...] = (
         ),
     ),
     (
+        "gate_rejected",
+        (
+            "证明门拒绝",
+            "web 门拒绝",
+            "第二意见拒绝",
+            "反作弊 diff 守卫",
+            "验收标准要求新增的文件未出现在 diff 中",
+            "proof gate",
+            "web gate",
+            "second opinion",
+            "guard marker",
+            "acceptance precheck",
+        ),
+    ),
+    (
         "review_rejected",
         (
             "not satisfied",
@@ -116,11 +132,14 @@ def classify_task(
     guard_markers: list[str] | None = None,
     recheck_failed: bool = False,
     regression_failed: list[str] | None = None,
+    gate_failed: bool = False,
 ) -> str:
     """Map structured review/task signals to one of FAILURE_CLASSES deterministically.
 
     Priority: budget_exhausted > model_truncated > rules_rejected > deploy_failed >
-    tests_failed (failed machine checks) > review_rejected (evidence/recheck/regression/LLM verdict).
+    tests_failed (failed machine checks) > gate_rejected (deterministic gates: diff guard,
+    proof gate, web gate, second opinion, acceptance precheck) >
+    review_rejected (evidence/recheck/regression/LLM verdict).
     """
     text = str(reason or "").lower()
     if any(key in text for key in ("budget exhausted", "budget_exhausted", "llm budget", "预算")):
@@ -170,7 +189,9 @@ def classify_task(
         key in text for key in ("tests failed", "checks failed", "self-test failed", "test failed")
     ):
         return "tests_failed"
-    if guard_markers or recheck_failed or regression_failed:
+    if gate_failed or guard_markers:
+        return "gate_rejected"
+    if recheck_failed or regression_failed:
         return "review_rejected"
     return classify(reason)
 

@@ -42,8 +42,19 @@ class ClassifyReasonTest(unittest.TestCase):
         )
         self.assertEqual(
             failure_taxonomy.classify_task("rejected", guard_markers=["removed_assertion"]),
-            "review_rejected",
+            "gate_rejected",
         )
+        self.assertEqual(
+            failure_taxonomy.classify_task("rejected", gate_failed=True),
+            "gate_rejected",
+        )
+        for reason, expected in (
+            ("证明门拒绝: proof test already passes on base: tests/auto/test_x.py", "gate_rejected"),
+            ("Web 门拒绝: web static gate: cjk=['web/src/components/CostView.tsx: 费用']", "gate_rejected"),
+            ("第二意见拒绝: 断言被弱化", "gate_rejected"),
+        ):
+            self.assertEqual(failure_taxonomy.classify(reason), expected, reason)
+            self.assertEqual(failure_taxonomy.classify_task(reason, tests_ok=True), expected, reason)
         self.assertEqual(
             failure_taxonomy.classify_task("rejected", recheck_failed=True),
             "review_rejected",

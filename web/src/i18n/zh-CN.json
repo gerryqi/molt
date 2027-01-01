@@ -630,5 +630,6 @@
   "tasks.gate.ok": "通过",
   "tasks.gate.rejected": "拒绝",
   "tasks.gate.skipped": "跳过",
-  "overview.gates.title": "门禁（7 天，拒绝/总计）"
+  "overview.gates.title": "门禁（7 天，拒绝/总计）",
+  "failureClass.gate_rejected": "门禁拒绝"
 }

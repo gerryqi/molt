@@ -123,6 +123,8 @@ class ProofGateWiringTest(_Case):
         mocks["llm"].assert_not_called()
         event = self.led.rows("SELECT details_json FROM events WHERE action = 'task_rejected'")[-1]
         self.assertIn("证明门", event["details_json"])
+        row = self.led.rows("SELECT failure_class FROM tasks WHERE id = ?", (task["id"],))[0]
+        self.assertEqual(row["failure_class"], "gate_rejected")
 
     def test_no_added_test_means_no_gate_and_merge_proceeds(self):
         task = self.setup_task()
@@ -141,6 +143,8 @@ class SecondOpinionWiringTest(_Case):
         mocks["llm"].assert_called_once()
         actions = [row["action"] for row in self.led.rows("SELECT action FROM events")]
         self.assertIn("second_opinion", actions)
+        row = self.led.rows("SELECT failure_class FROM tasks WHERE id = ?", (task["id"],))[0]
+        self.assertEqual(row["failure_class"], "gate_rejected")
 
     def test_unavailable_second_opinion_does_not_block(self):
         task = self.setup_task()
@@ -164,6 +168,8 @@ class WebGateWiringTest(_Case):
         self.assertEqual(outcome["status"], "rejected")
         self.assertIn("Web 门拒绝", outcome["reason"])
         mocks["llm"].assert_not_called()
+        row = self.led.rows("SELECT failure_class FROM tasks WHERE id = ?", (task["id"],))[0]
+        self.assertEqual(row["failure_class"], "gate_rejected")
 
     def test_built_out_is_published_into_web_out_after_merge(self):
         task = self.setup_task()

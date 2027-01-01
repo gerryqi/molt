@@ -639,6 +639,10 @@ def review_task(
             log(f"[steward] proof gate skipped for task #{task['id']}: {type(exc).__name__}: {exc}")
             proof = None
     proof_reason = str((proof or {}).get("reason", "")) if proof and not proof.get("ok", True) else ""
+    missing_new = acceptance_check.missing_new_paths(
+        requirement.get("acceptance") or [], world.extract_changed_files(diff_text or "")
+    )
+    second_rejected = False
     web_report: dict[str, Any] | None = None
     if not guard_markers and checks["ok"] and worktree.is_dir() and branch:
         try:
@@ -663,9 +667,7 @@ def review_task(
             "items": [],
         }
         log(f"[steward] diff guard rejected task #{task['id']}: {guard_markers}")
-    elif missing_new := acceptance_check.missing_new_paths(
-        requirement.get("acceptance") or [], world.extract_changed_files(diff_text or "")
-    ):
+    elif missing_new:
         verdict = {
             "satisfied": False,
             "summary": f"验收标准要求新增的文件未出现在 diff 中: {', '.join(missing_new)}"[:400],
@@ -733,6 +735,7 @@ def review_task(
                 },
             )
             if second.get("available") and not second.get("satisfied"):
+                second_rejected = True
                 detail = str(second.get("summary", "")) or "; ".join(str(c) for c in (second.get("concerns") or []))
                 verdict = {
                     "satisfied": False,
@@ -814,6 +817,7 @@ def review_task(
                 and any(not item.get("ok") for item in (recheck_info.get("results") or []))
             ),
             regression_failed=(regression_info or {}).get("failed") if regression_info else None,
+            gate_failed=bool(guard_markers or proof_reason or web_reason or missing_new or second_rejected),
         )
         led.update_task(
             task["id"],
