@@ -20,6 +20,8 @@ describe("AppShell + Overview", () => {
     expect(screen.getByRole("heading", { name: "预算与失败归因" })).toBeInTheDocument();
     expect(screen.getByText("LLM 预算")).toBeInTheDocument();
     expect(screen.getByText("侦察 Scout")).toBeInTheDocument();
+    expect(screen.getByText("门禁（7 天，拒绝/总计）")).toBeInTheDocument();
+    expect(screen.getByText(/proof_gate 1\/2/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "需求" })).toHaveAttribute("href", "/requirements");
     expect(screen.getByRole("link", { name: "运行状态" })).toHaveAttribute("href", "/ops");
   });

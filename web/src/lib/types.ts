@@ -63,6 +63,20 @@ export interface SummaryBudget {
     any_exhausted: boolean;
   };
   failure_classes: Record<string, number>;
+  gates: Record<string, GateStat>;
+}
+
+export interface GateStat {
+  ran: number;
+  rejected: number;
+}
+
+export interface TaskGateItem {
+  ts: string;
+  action: string;
+  ok: boolean | null;
+  summary: string;
+  details: Record<string, unknown>;
 }
 
 export interface Summary {
@@ -209,6 +223,7 @@ export interface TaskDetailResponse {
     exists: boolean;
   }[];
   events: EventItem[];
+  gates: TaskGateItem[];
 }
 
 export interface ArtifactResponse {

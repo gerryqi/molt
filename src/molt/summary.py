@@ -9,7 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 import time
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Any
 
 from . import sandbox
@@ -44,6 +44,40 @@ def _event_summary(raw: str) -> str:
     except ValueError:
         return text[:120]
     return json.dumps(data, ensure_ascii=False)[:120]
+
+
+
+GATE_ACTIONS = ("proof_gate", "web_gate", "second_opinion")
+GATE_WINDOW_DAYS = 7
+
+
+def gate_stats(led: Ledger, *, now: float | None = None, days: int = GATE_WINDOW_DAYS) -> dict[str, dict[str, int]]:
+    """Gate activity for the console: per action -> {"ran": n, "rejected": m} inside the window."""
+    now = time.time() if now is None else float(now)
+    cutoff = datetime.fromtimestamp(now - days * 86400, tz=timezone.utc).isoformat(timespec="seconds")
+    placeholders = ", ".join("?" for _ in GATE_ACTIONS)
+    rows = led.rows(
+        f"SELECT action, details_json FROM events WHERE action IN ({placeholders}) AND ts >= ?",
+        (*GATE_ACTIONS, cutoff),
+    )
+    stats: dict[str, dict[str, int]] = {action: {"ran": 0, "rejected": 0} for action in GATE_ACTIONS}
+    for row in rows:
+        action = str(row["action"])
+        try:
+            details = json.loads(row["details_json"] or "{}")
+        except ValueError:
+            details = {}
+        if not isinstance(details, dict):
+            details = {}
+        item = stats.setdefault(action, {"ran": 0, "rejected": 0})
+        item["ran"] += 1
+        if action == "second_opinion":
+            rejected = bool(details.get("available")) and not bool(details.get("satisfied"))
+        else:
+            rejected = details.get("ok") is False and not details.get("skipped")
+        if rejected:
+            item["rejected"] += 1
+    return stats
 
 
 def collect_summary(
@@ -114,6 +148,7 @@ def collect_summary(
             },
             "sources": source_budget(settings.state_dir, now=now).view(now=now),
             "failure_classes": failure_classes,
+            "gates": gate_stats(led, now=now),
         }
         return {
             "schema_version": API_SCHEMA_VERSION,

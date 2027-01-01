@@ -87,6 +87,47 @@ def _event_item(row: dict[str, Any], *, details_limit: int = MAX_EVENT_DETAILS) 
     }
 
 
+
+GATE_ACTIONS = ("proof_gate", "web_gate", "second_opinion", "web_gate_error")
+
+
+def _gate_item(row: dict[str, Any]) -> dict[str, Any]:
+    try:
+        details = json.loads(row.get("details_json") or "{}")
+    except ValueError:
+        details = {}
+    if not isinstance(details, dict):
+        details = {}
+    action = str(row.get("action") or "")
+    ok: bool | None
+    summary = ""
+    if action == "second_opinion":
+        ok = bool(details.get("satisfied")) if details.get("available") else None
+        summary = str(details.get("summary") or "")
+    elif action == "web_gate_error":
+        ok = False
+        summary = str(details.get("error") or "")
+    else:
+        ok = bool(details.get("ok")) if not details.get("skipped") else None
+        summary = str(details.get("reason") or details.get("skipped") or "")
+    return {
+        "ts": str(row.get("ts") or ""),
+        "action": action,
+        "ok": ok,
+        "summary": summary[:300],
+        "details": details,
+    }
+
+
+def _gate_items(led: Ledger, task_id: int, *, limit: int = 20) -> list[dict[str, Any]]:
+    placeholders = ", ".join("?" for _ in GATE_ACTIONS)
+    rows = led.rows(
+        f"SELECT * FROM events WHERE entity = ? AND action IN ({placeholders}) ORDER BY id DESC LIMIT ?",
+        (f"task:{task_id}", *GATE_ACTIONS, limit),
+    )
+    return [_gate_item(row) for row in rows]
+
+
 def _events_for_entity(led: Ledger, entity: str, *, limit: int = 40) -> list[dict[str, Any]]:
     rows = led.rows(
         "SELECT * FROM events WHERE entity = ? OR entity LIKE ? ORDER BY id DESC LIMIT ?",
@@ -321,6 +362,7 @@ def get_task(settings: Settings, task_id: int) -> dict[str, Any]:
             for item in led.artifacts_for_task(task_id)
         ]
         events = _events_for_entity(led, f"task:{task_id}", limit=40)
+        gates = _gate_items(led, task_id)
     finally:
         led.close()
     task_view = {
@@ -345,7 +387,7 @@ def get_task(settings: Settings, task_id: int) -> dict[str, Any]:
     task_view["instructions"] = (task.get("instructions") or "")[:MAX_INSTRUCTIONS_CHARS]
     task_view["result_summary"] = (task.get("result_summary") or "")[:MAX_RESULT_CHARS]
     requirement = req_rows[0] if req_rows else {"req_id": "", "title": "", "status": ""}
-    return _envelope(task=task_view, requirement=requirement, artifacts=artifacts, events=events)
+    return _envelope(task=task_view, requirement=requirement, artifacts=artifacts, events=events, gates=gates)
 
 
 def read_artifact(settings: Settings, task_id: int, name: str) -> dict[str, Any]:

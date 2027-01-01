@@ -624,5 +624,11 @@
   "workshop.kpi.state": "process",
   "roles.log.titleInstance": "Instance log tail (incubation process)",
   "overview.budget.tokens": "Tokens today",
-  "overview.budget.byPurpose": "By purpose"
+  "overview.budget.byPurpose": "By purpose",
+  "tasks.detail.gates": "Gate evidence",
+  "tasks.detail.noGates": "No gate records for this task (proof gate, second opinion, web gate)",
+  "tasks.gate.ok": "passed",
+  "tasks.gate.rejected": "rejected",
+  "tasks.gate.skipped": "skipped",
+  "overview.gates.title": "Gates (7 days, rejected/total)"
 }
