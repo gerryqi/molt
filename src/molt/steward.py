@@ -11,7 +11,7 @@ import time
 from pathlib import Path
 from typing import Any, Callable
 
-from . import acceptance_check, experience, failure_taxonomy, internal_tasks, planner, proof_gate, reviewers, revision_proposer, runtime_settings, sandbox, sizing, world
+from . import acceptance_check, experience, failure_taxonomy, internal_tasks, planner, proof_gate, repeat_failures, reviewers, revision_proposer, runtime_settings, sandbox, sizing, world
 from . import workspace as _workspace
 from .budget import consume_daily as _consume_daily, tokens_exhausted
 from .config import Settings
@@ -311,6 +311,15 @@ def create_task_for_requirement(
     instructions = f"需求 {requirement['req_id']}: {requirement['title']}\n\nSteward 简报:\n{brief}\n\n验收标准:\n{acceptance}"
     if feedback:
         instructions += f"\n\n上一次失败反馈:\n{feedback[-1200:]}"
+    hints = repeat_failures.hint_block(led)
+    if hints:
+        instructions += f"\n\n{hints}"
+        led.audit(
+            "steward",
+            "repeat_failure_hint",
+            f"req:{requirement['req_id']}",
+            {"chars": len(hints), "classes": [c["failure_class"] for c in repeat_failures.repeated_classes(led)]},
+        )
     task_id = led.add_task(requirement["id"], requirement["title"], instructions, workspace_id=workspace_id)
     led.set_requirement_status(requirement["req_id"], "building")
     led.audit(
