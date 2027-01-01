@@ -8,6 +8,8 @@ Chinese version: [CHANGELOG.zh-CN.md](CHANGELOG.zh-CN.md)
 ## [Unreleased]
 
 ### Added
+- New failure class `gate_rejected`: rejections coming from the deterministic gates (diff guard, proof gate,
+  web gate, second opinion, acceptance precheck) are no longer folded into `review_rejected`.
 - Task detail now lists the gate evidence recorded for that task (proof gate, web gate, second opinion)
   and the summary exposes 7-day per-gate ran/rejected counters.
 - The self-evolution loop can now change the web console (components, lib, app routes, i18n dictionaries) behind
