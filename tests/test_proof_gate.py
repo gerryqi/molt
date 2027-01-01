@@ -65,6 +65,18 @@ class SummarizeTest(unittest.TestCase):
         self.assertIn("does not pass on head", out["reason"])
         self.assertEqual(out["broken"], self.FILES)
 
+    def test_empty_file_list_is_not_a_pass(self):
+        out = proof_gate.summarize({}, {}, [])
+        self.assertFalse(out["ok"])
+        self.assertEqual(out["reason"], "no proof test files")
+
+
+class RanTestsTest(unittest.TestCase):
+    def test_only_reported_tests_are_counted(self):
+        self.assertEqual(proof_gate.ran_tests("Ran 0 tests in 0.000s\n\nOK\n"), 0)
+        self.assertEqual(proof_gate.ran_tests("Ran 3 tests in 0.001s\n\nOK\n"), 3)
+        self.assertEqual(proof_gate.ran_tests(""), 0)
+
 
 class EvaluateTest(unittest.TestCase):
     """Real temp git repos: one where the test depends on the change, one where it does not."""
@@ -131,6 +143,27 @@ class EvaluateTest(unittest.TestCase):
         report = proof_gate.evaluate(self.repo, self.repo, self.base, ["tests/auto/test_missing.py"])
         self.assertFalse(report["ok"])
         self.assertEqual(report["broken"], ["tests/auto/test_missing.py"])
+
+    def test_zero_test_file_does_not_count_as_a_proof(self):
+        _write(self.repo / "src" / "pkg" / "mod.py", "def value():\n    return 2\n")
+        _write(self.repo / "tests" / "auto" / "test_mod.py", "from pkg.mod import value\n\nassert value() == 2\n")
+        self._commit("module-level assert only")
+        report = proof_gate.evaluate(self.repo, self.repo, self.base, ["tests/auto/test_mod.py"])
+        self.assertFalse(report["ok"])
+        self.assertEqual(report["broken"], ["tests/auto/test_mod.py"])
+
+    def test_non_utf8_test_file_does_not_silently_skip(self):
+        _write(self.repo / "src" / "pkg" / "mod.py", "def value():\n    return 2\n")
+        (self.repo / "tests" / "auto" / "test_mod.py").write_bytes(b"# \xff\xfe broken encoding\n")
+        self._commit("binary-ish test file")
+        report = proof_gate.evaluate(self.repo, self.repo, self.base, ["tests/auto/test_mod.py"])
+        self.assertFalse(report["ok"])
+        self.assertEqual(report["broken"], ["tests/auto/test_mod.py"])
+
+    def test_path_traversal_is_rejected(self):
+        ok, out = proof_gate.run_test_file(self.repo, "../escape.py")
+        self.assertFalse(ok)
+        self.assertIn("invalid test path", out)
 
 
 if __name__ == "__main__":
