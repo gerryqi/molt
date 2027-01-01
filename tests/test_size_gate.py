@@ -128,10 +128,11 @@ class TestSplitRequirement(unittest.TestCase):
         self.assertEqual(len(self.led.rows("SELECT * FROM events WHERE action LIKE 'requirement_split%'")), 2)
 
     def test_sandbox_budget_tightened(self):
-        # candidate budget stays above the card budget (sizing.MAX_LINES) but bounded at 200
-        self.assertLessEqual(sandbox.MAX_LINES, 200)
+        # candidate budget stays above the card budget (sizing.MAX_LINES); 260/5 is what a
+        # console change needs (component + new test + two i18n dictionaries) -- see ADR 0008.
+        self.assertLessEqual(sandbox.MAX_LINES, 260)
         self.assertGreaterEqual(sandbox.MAX_LINES, sizing.MAX_LINES)
-        self.assertLessEqual(sandbox.MAX_FILES, 3)
+        self.assertLessEqual(sandbox.MAX_FILES, 5)
 
 
 if __name__ == "__main__":

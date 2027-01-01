@@ -117,6 +117,7 @@ function BudgetCard({ budget }: { budget: Summary["budget"] }) {
   if (!budget) return null;
   const llm = budget.llm;
   const failures = Object.entries(budget.failure_classes ?? {}).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  const gates = Object.entries(budget.gates ?? {}).filter(([, v]) => v.ran > 0);
   const sources = Object.entries(budget.sources?.sources ?? {});
   return (
     <section className="card">
@@ -160,6 +161,14 @@ function BudgetCard({ budget }: { budget: Summary["budget"] }) {
               ))
             )}
           </div>
+        </div>
+        <div>
+          <p className="counts-head">{t("overview.gates.title")}</p>
+          <p className="muted small">
+            {gates.length === 0
+              ? t("overview.version.none")
+              : gates.map(([name, v]) => `${name} ${formatNumber(v.rejected)}/${formatNumber(v.ran)}`).join(" · ")}
+          </p>
         </div>
         <div>
           <p className="counts-head">{t("overview.budget.sources")}</p>

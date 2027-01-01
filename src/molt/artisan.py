@@ -62,6 +62,9 @@ ARTISAN_SYSTEM = (
     "- 代码只用标准库；禁止 subprocess/socket/网络/删除操作；禁止修改 tests/ 下既有测试、requirements、state 或内核文件\n"
     "- 改动尽量小；若出现 PREVIOUS_FAILURE，针对它修复\n"
     "- 输出必须简短完整：reflection 不超过 100 字；edits 最多 3 处最小 find/replace；" + _NEW_FILES_LIMIT + "；不要输出整文件重复代码；务必闭合 JSON\n"
+    "\n- Web 任务（路径以 web/ 开头）：可改 web/src/components|lib|app 与 web/src/i18n/{zh-CN,en}.json；"
+    "新增组件 web/src/components/Name.tsx、测试 web/src/components/Name.test.tsx（用 useI18n 的 t(\"key\")，测试用 @/test/render + @/test/server）；"
+    "禁止新增 npm 依赖/改 web 配置/改 web/src/test|e2e/改既有 *.test.tsx/改登录与用户菜单页面；JSX 里禁止中英文字面量。\n"
     "正则约束：新代码里不能出现 subprocess、socket、eval、exec、__import__、shutil、requests、httpx、api_key、"
     "MOLT_LLM、.env、rmtree 这些字样（测试里也不要写）。"
 )

@@ -253,6 +253,25 @@ export function TasksView({ workspace }: { workspace?: string } = {}) {
                 )}
               </div>
               <div>
+                <h3 className="sub-title">{t("tasks.detail.gates")}</h3>
+                {detail.data.gates?.length ? (
+                  <ul className="plain-list">
+                    {detail.data.gates.map((gate, index) => (
+                      <li key={`${gate.action}-${index}`} className="small">
+                        <span className="mono muted">{formatDateTime(gate.ts)}</span> ·{" "}
+                        <span className="mono">{gate.action}</span> ·{" "}
+                        <span className={gate.ok === false ? "badge badge-bad" : "badge badge-ok"}>
+                          {gate.ok === null ? t("tasks.gate.skipped") : gate.ok ? t("tasks.gate.ok") : t("tasks.gate.rejected")}
+                        </span>
+                        {gate.summary ? <span className="muted"> · {gate.summary}</span> : null}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <Empty text={t("tasks.detail.noGates")} />
+                )}
+              </div>
+              <div>
                 <h3 className="sub-title">{t("tasks.detail.events")}</h3>
                 {detail.data.events.length ? (
                   <ul className="plain-list">

@@ -7,11 +7,12 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
 import time
 from pathlib import Path
 from typing import Any, Callable
 
-from . import acceptance_check, experience, failure_taxonomy, internal_tasks, planner, revision_proposer, runtime_settings, sandbox, sizing, world
+from . import acceptance_check, experience, failure_taxonomy, internal_tasks, planner, proof_gate, repeat_failures, reviewers, revision_proposer, runtime_settings, sandbox, sizing, web_gate, world
 from . import workspace as _workspace
 from .budget import consume_daily as _consume_daily, tokens_exhausted
 from .config import Settings
@@ -51,6 +52,11 @@ STEWARD_PLAN_SYSTEM = (
     "只返回一个 JSON 对象：{\"brief\": \"给执行者的中文简报：要做什么、改哪个文件/函数、测试怎么写、注意什么\"}。\n"
     "要求：具体、简短（<=200字），严格遵循需求卡的验收标准，不要扩大范围；"
     "工单必须是最小一步：最多改 2 个文件、总改动 ≤150 行、只新增 1 个 tests/auto/test_*.py 测试文件，若需求偏大只做最小可验收切片。\n"
+    "Web 类工单（涉及 web/ 路径）：最多 5 个文件（组件、组件测试、web/src/i18n/zh-CN.json、en.json）、总改动 ≤260 行；"
+    "新增测试放 web/src/components/<Name>.test.tsx（vitest + @testing-library/react，照现有 *.test.tsx 写法："
+    "`import { renderApp } from \"@/test/render\"`、`import { server } from \"@/test/server\"`）；"
+    "JSX 里不得写任何中文/英文文案字面量，一律 `const { t } = useI18n()` + `t(\"dot.key\")`，并在 zh-CN.json 与 en.json 同时加同一个 key；"
+    "不得新增 npm 依赖、不得改 web/package.json、web 配置、web/e2e、web/src/test、既有 *.test.tsx、登录/用户/菜单页面。\n"
     "路径对齐：" + sandbox.PATH_RULE_TEXT + " 若需求卡验收标准点名了不允许的路径，简报里改写成允许路径下的等价实现并说明。"
 )
 
@@ -59,6 +65,8 @@ STEWARD_SPLIT_SYSTEM = (
     "拆解规则：每个小步必须是单步小改动——最多 2 个改动点、最多 2 条可测试验收标准、总改动 ≤150 行、"
     "只新增 1 个 tests/auto/test_*.py 测试文件、只依赖标准库与项目现有代码；小步之间按先后顺序排列；"
     "不能把同一条验收标准原样留给多个小步；每个小步都能单独测试通过并单独上线。\n"
+    "Web 类小步（涉及 web/ 路径）：新增测试放 web/src/components/<Name>.test.tsx，文案一律 t(\"key\") 且两个 i18n 字典同时加 key；"
+    "不得新增 npm 依赖、不得改 web/package.json、web 配置、web/e2e、web/src/test、既有 *.test.tsx、登录/用户/菜单页面。\n"
     "路径对齐：" + sandbox.PATH_RULE_TEXT + " 小步的验收标准不得要求 evaluation/、docs/、scripts/ 等不可写路径，"
     "若验收标准要求修改不可写路径，必须改写成 " + _PROFILE.new_file_globs[0] + " 或 " + _PROFILE.new_file_globs[1] + " 下的等价可测试行为。\n"
     "只返回一个 JSON 对象：\n"
@@ -311,6 +319,15 @@ def create_task_for_requirement(
     instructions = f"需求 {requirement['req_id']}: {requirement['title']}\n\nSteward 简报:\n{brief}\n\n验收标准:\n{acceptance}"
     if feedback:
         instructions += f"\n\n上一次失败反馈:\n{feedback[-1200:]}"
+    hints = repeat_failures.hint_block(led)
+    if hints:
+        instructions += f"\n\n{hints}"
+        led.audit(
+            "steward",
+            "repeat_failure_hint",
+            f"req:{requirement['req_id']}",
+            {"chars": len(hints), "classes": [c["failure_class"] for c in repeat_failures.repeated_classes(led)]},
+        )
     task_id = led.add_task(requirement["id"], requirement["title"], instructions, workspace_id=workspace_id)
     led.set_requirement_status(requirement["req_id"], "building")
     led.audit(
@@ -614,6 +631,35 @@ def review_task(
     unverified: list[str] = []
     recheck_info: dict[str, Any] | None = None
     regression_info: dict[str, Any] | None = None
+    proof: dict[str, Any] | None = None
+    if not guard_markers and checks["ok"] and worktree.is_dir() and branch:
+        try:
+            proof = proof_gate.check(led, repo, task, branch, worktree, log=log)
+        except Exception as exc:
+            log(f"[steward] proof gate skipped for task #{task['id']}: {type(exc).__name__}: {exc}")
+            proof = None
+    proof_reason = str((proof or {}).get("reason", "")) if proof and not proof.get("ok", True) else ""
+    missing_new = acceptance_check.missing_new_paths(
+        requirement.get("acceptance") or [], world.extract_changed_files(diff_text or "")
+    )
+    second_rejected = False
+    web_report: dict[str, Any] | None = None
+    if not guard_markers and checks["ok"] and worktree.is_dir() and branch:
+        try:
+            web_report = web_gate.check(led, repo, task, branch, worktree, diff_text or "", log=log)
+        except Exception as exc:
+            log(f"[steward] web gate skipped for task #{task['id']}: {type(exc).__name__}: {exc}")
+            try:
+                led.audit(
+                    "steward",
+                    "web_gate_error",
+                    f"task:{task['id']}",
+                    {"error": f"{type(exc).__name__}: {exc}"[:200]},
+                )
+            except Exception:
+                pass
+            web_report = None
+    web_reason = str((web_report or {}).get("reason", "")) if web_report and not web_report.get("ok", True) else ""
     if guard_markers:
         verdict = {
             "satisfied": False,
@@ -621,9 +667,7 @@ def review_task(
             "items": [],
         }
         log(f"[steward] diff guard rejected task #{task['id']}: {guard_markers}")
-    elif missing_new := acceptance_check.missing_new_paths(
-        requirement.get("acceptance") or [], world.extract_changed_files(diff_text or "")
-    ):
+    elif missing_new:
         verdict = {
             "satisfied": False,
             "summary": f"验收标准要求新增的文件未出现在 diff 中: {', '.join(missing_new)}"[:400],
@@ -631,6 +675,12 @@ def review_task(
         }
         log(f"[steward] acceptance precheck rejected task #{task['id']}: missing={missing_new}")
         led.audit("steward", "acceptance_precheck_failed", f"task:{task['id']}", {"missing": missing_new})
+    elif proof_reason:
+        verdict = {"satisfied": False, "summary": ("证明门拒绝: " + proof_reason)[:400], "items": []}
+        log(f"[steward] proof gate rejected task #{task['id']}: {proof_reason[:200]}")
+    elif web_reason:
+        verdict = {"satisfied": False, "summary": ("Web 门拒绝: " + web_reason)[:400], "items": []}
+        log(f"[steward] web gate rejected task #{task['id']}: {web_reason[:200]}")
     else:
         if not consume_daily(settings, led):
             _audit_budget_once(led, task["id"], "review", log)
@@ -668,6 +718,34 @@ def review_task(
             }
     log(f"[steward] review task #{task['id']} tests_ok={checks['ok']} llm_satisfied={verdict['satisfied']} :: {verdict['summary'][:100]}")
     passed = checks["ok"] and verdict["satisfied"]
+
+    # F-021: independent second opinion before any expensive post-checks (it can only reject).
+    if passed and checks["ok"] and runtime_settings.get_bool(led, "review.second_opinion", True):
+        if consume_daily(settings, led):
+            second = reviewers.second_opinion(client, requirement, task, diff_text or "(no diff)", checks["output"], log)
+            led.audit(
+                "steward",
+                "second_opinion",
+                f"task:{task['id']}",
+                {
+                    "available": bool(second.get("available")),
+                    "satisfied": bool(second.get("satisfied")),
+                    "summary": str(second.get("summary", ""))[:200],
+                    "concerns": list(second.get("concerns") or [])[:5],
+                },
+            )
+            if second.get("available") and not second.get("satisfied"):
+                second_rejected = True
+                detail = str(second.get("summary", "")) or "; ".join(str(c) for c in (second.get("concerns") or []))
+                verdict = {
+                    "satisfied": False,
+                    "summary": ("第二意见拒绝: " + detail)[:400],
+                    "items": verdict.get("items", []),
+                }
+                passed = False
+                log(f"[steward] second opinion rejected task #{task['id']}: {detail[:160]}")
+        else:
+            _audit_budget_once(led, task["id"], "review", log)
 
     # W-03: sampled test recheck in the worktree before merging
     if passed and worktree.is_dir():
@@ -739,6 +817,7 @@ def review_task(
                 and any(not item.get("ok") for item in (recheck_info.get("results") or []))
             ),
             regression_failed=(regression_info or {}).get("failed") if regression_info else None,
+            gate_failed=bool(guard_markers or proof_reason or web_reason or missing_new or second_rejected),
         )
         led.update_task(
             task["id"],
@@ -805,6 +884,16 @@ def review_task(
     )
     commit = sandbox.git_ok(repo, "rev-parse", branch)
     _merge_candidate_branch(repo, branch)
+    built_out = str((web_report or {}).get("built_out") or "")
+    if built_out and Path(built_out).is_dir():
+        try:
+            target = Path(repo) / "web" / "out"
+            if target.exists():
+                shutil.rmtree(target)
+            shutil.copytree(built_out, target)
+            led.audit("steward", "web_out_published", f"task:{task['id']}", {"built_out": built_out[:200]})
+        except Exception as exc:
+            log(f"[steward] web/out publish skipped: {type(exc).__name__}: {exc}")
     tag = f"v-{requirement['req_id']}-t{task['id']}".replace("/", "-")
     sandbox.git_ok(repo, "tag", "-f", "-a", tag, "-m", f"{requirement['req_id']} — {requirement['title']}"[:200])
     is_anchor_deploy = _PROFILE.deploy == "anchor"

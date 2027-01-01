@@ -62,5 +62,21 @@
     "updated_at": "2026-12-24T07:43:29+00:00",
     "verdict": "[redacted]",
     "worktree": ""
-  }
+  },
+  "gates": [
+    {
+      "ts": "2027-01-01T04:40:00+00:00",
+      "action": "proof_gate",
+      "ok": false,
+      "summary": "proof test already passes on base: tests/auto/test_x.py",
+      "details": {}
+    },
+    {
+      "ts": "2027-01-01T04:39:00+00:00",
+      "action": "web_gate",
+      "ok": null,
+      "summary": "web/node_modules missing",
+      "details": {}
+    }
+  ]
 }

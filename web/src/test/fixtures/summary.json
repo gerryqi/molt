@@ -35,6 +35,20 @@
           "throttled": 0
         }
       }
+    },
+    "gates": {
+      "proof_gate": {
+        "ran": 2,
+        "rejected": 1
+      },
+      "web_gate": {
+        "ran": 1,
+        "rejected": 0
+      },
+      "second_opinion": {
+        "ran": 1,
+        "rejected": 0
+      }
     }
   },
   "counts": {
