@@ -11,7 +11,7 @@ import time
 from pathlib import Path
 from typing import Any, Callable
 
-from . import acceptance_check, experience, failure_taxonomy, internal_tasks, planner, revision_proposer, runtime_settings, sandbox, sizing, world
+from . import acceptance_check, experience, failure_taxonomy, internal_tasks, planner, proof_gate, revision_proposer, runtime_settings, sandbox, sizing, world
 from . import workspace as _workspace
 from .budget import consume_daily as _consume_daily, tokens_exhausted
 from .config import Settings
@@ -614,6 +614,14 @@ def review_task(
     unverified: list[str] = []
     recheck_info: dict[str, Any] | None = None
     regression_info: dict[str, Any] | None = None
+    proof: dict[str, Any] | None = None
+    if not guard_markers and checks["ok"] and worktree.is_dir() and branch:
+        try:
+            proof = proof_gate.check(led, repo, task, branch, worktree, log=log)
+        except Exception as exc:
+            log(f"[steward] proof gate skipped for task #{task['id']}: {type(exc).__name__}: {exc}")
+            proof = None
+    proof_reason = str((proof or {}).get("reason", "")) if proof and not proof.get("ok", True) else ""
     if guard_markers:
         verdict = {
             "satisfied": False,
@@ -631,6 +639,9 @@ def review_task(
         }
         log(f"[steward] acceptance precheck rejected task #{task['id']}: missing={missing_new}")
         led.audit("steward", "acceptance_precheck_failed", f"task:{task['id']}", {"missing": missing_new})
+    elif proof_reason:
+        verdict = {"satisfied": False, "summary": ("证明门拒绝: " + proof_reason)[:400], "items": []}
+        log(f"[steward] proof gate rejected task #{task['id']}: {proof_reason[:200]}")
     else:
         if not consume_daily(settings, led):
             _audit_budget_once(led, task["id"], "review", log)

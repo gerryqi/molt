@@ -1,0 +1,125 @@
+"""F-020/F-021 wiring: proof gate and second opinion gate the merge inside steward.review_task."""
+
+from __future__ import annotations
+
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+from unittest import mock
+
+from molt import steward
+from molt.config import Settings
+from molt.ledger import Ledger
+
+TEST_OUTPUT = "OK ran 3 tests\n"
+SRC_DIFF = "--- a/src/molt/planner.py\n+++ b/src/molt/planner.py\n@@ -1 +1,2 @@\n x = 1\n+y = 2\n"
+
+
+def make_settings(tmp: Path) -> Settings:
+    state_dir = tmp / "state"
+    (state_dir / "worktrees").mkdir(parents=True, exist_ok=True)
+    (tmp / "requirements").mkdir(parents=True, exist_ok=True)
+    return Settings(
+        repo_root=tmp,
+        state_dir=state_dir,
+        ledger_path=str(state_dir / "ledger.sqlite"),
+        requirements_dir=tmp / "requirements",
+        llm_budget_max=60,
+    )
+
+
+class _Case(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="molt-gates-"))
+        self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
+        self.settings = make_settings(self.tmp)
+        self.led = Ledger(self.settings.ledger_path)
+        self.addCleanup(self.led.close)
+
+    def setup_task(self) -> dict:
+        md = self.tmp / "requirements" / "REQ-GATE-1.md"
+        md.write_text("# REQ-GATE-1\n", encoding="utf-8")
+        self.led.add_requirement(
+            {
+                "req_id": "REQ-GATE-1",
+                "title": "gate wiring",
+                "source": "manual",
+                "source_url": "",
+                "priority": "high",
+                "status": "proposed",
+                "md_path": str(md),
+                "motivation": "t",
+                "acceptance": ["a1"],
+            }
+        )
+        req = self.led.rows("SELECT * FROM requirements WHERE req_id = ?", ("REQ-GATE-1",))[0]
+        task_id = self.led.add_task(req["id"], "task title", "do it", status="done")
+        art = self.settings.state_dir / "artifacts" / f"task-{task_id}"
+        art.mkdir(parents=True, exist_ok=True)
+        (art / "diff.patch").write_text(SRC_DIFF, encoding="utf-8")
+        (art / "tests.log").write_text(TEST_OUTPUT, encoding="utf-8")
+        self.led.add_artifact(task_id, "diff", str(art / "diff.patch"), "", "")
+        self.led.add_artifact(task_id, "tests", str(art / "tests.log"), "", "")
+        worktree = self.settings.state_dir / "worktrees" / f"task-{task_id}"
+        worktree.mkdir(parents=True, exist_ok=True)
+        row = dict(self.led.rows("SELECT * FROM tasks WHERE id = ?", (task_id,))[0])
+        return dict(row, worktree=str(worktree), branch=f"auto/task-{task_id}")
+
+    def review(self, task: dict, *, proof=None):
+        ok_verdict = {
+            "satisfied": True,
+            "summary": "satisfied",
+            "items": [{"id": "E1", "artifact": "tests.log", "quote": "OK ran 3 tests"}],
+        }
+        started = [
+            mock.patch.object(
+                steward.sandbox, "run_checks", return_value={"ok": True, "output": TEST_OUTPUT, "step": "tests"}
+            ).start(),
+            mock.patch.object(steward.sandbox, "git", return_value=SimpleNamespace(stdout=SRC_DIFF)).start(),
+            mock.patch.object(steward.sandbox, "git_ok", return_value="abc1234").start(),
+            mock.patch.object(steward.sandbox, "snapshot_src").start(),
+            mock.patch.object(steward.sandbox, "remove_worktree").start(),
+            mock.patch.object(steward.sandbox, "set_activity").start(),
+            mock.patch.object(steward, "review_with_llm", return_value=ok_verdict).start(),
+            mock.patch.object(steward, "create_task_for_requirement").start(),
+            mock.patch.object(steward, "consume_daily", return_value=True).start(),
+        ]
+        proof_mod = mock.patch.object(steward, "proof_gate").start()
+        started.append(proof_mod)
+        for handle in started:
+            self.addCleanup(handle.stop)
+        proof_mod.check.return_value = proof
+        llm = started[6]
+        logs: list[str] = []
+        outcome = steward.review_task(self.settings, self.settings.repo_root, self.led, task, client=None, log=logs.append)
+        return outcome, logs, {"llm": llm, "proof": proof_mod, "create": started[7]}
+
+
+class ProofGateWiringTest(_Case):
+    def test_weak_proof_rejects_before_the_llm_review(self):
+        task = self.setup_task()
+        report = {
+            "ok": False,
+            "reason": "proof test already passes on base: tests/auto/test_x.py",
+            "weak": ["tests/auto/test_x.py"],
+            "broken": [],
+            "skipped": "",
+        }
+        outcome, _logs, mocks = self.review(task, proof=report)
+        self.assertEqual(outcome["status"], "rejected")
+        self.assertIn("证明门", outcome["reason"])
+        mocks["llm"].assert_not_called()
+        event = self.led.rows("SELECT details_json FROM events WHERE action = 'task_rejected'")[-1]
+        self.assertIn("证明门", event["details_json"])
+
+    def test_no_added_test_means_no_gate_and_merge_proceeds(self):
+        task = self.setup_task()
+        outcome, _logs, mocks = self.review(task, proof=None)
+        self.assertEqual(outcome["status"], "merged")
+        mocks["llm"].assert_called_once()
+
+
+if __name__ == "__main__":
+    unittest.main()
