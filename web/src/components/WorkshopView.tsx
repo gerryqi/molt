@@ -231,7 +231,7 @@ export function WorkshopView() {
       {loading && !data ? <Empty text={t("common.loading")} /> : null}
 
       {data ? (
-        others.length === 0 && items.length <= 1 ? (
+        [selfRow, ...others].filter(Boolean).length === 0 ? (
           <Empty text={t("workshop.empty")} />
         ) : (
           <div className="table-wrap">
@@ -361,6 +361,12 @@ export function WorkshopView() {
             </table>
           </div>
         )
+      ) : null}
+
+      {data && others.length === 0 ? (
+        <p className="small muted" style={{ marginTop: 8 }}>
+          {t("workshop.empty")}
+        </p>
       ) : null}
 
       {dialog ? (

@@ -44,6 +44,19 @@ describe("WorkshopView", () => {
     await waitFor(() => expect(screen.getByRole("status").textContent).toContain("nova-new"));
   });
 
+  it("lists the host row even when there is no incubation yet", async () => {
+    const host = (workshop.items as Array<Record<string, unknown>>).find((i) => i.mode === "self") ?? {};
+    server.use(
+      http.get("*/api/v1/workspaces", () =>
+        HttpResponse.json(workspaceList({ items: [host], budget: undefined })),
+      ),
+    );
+    renderApp(<WorkshopView />);
+    expect(await screen.findByText("宿主 · 自进化")).toBeInTheDocument();
+    expect(screen.getByText("Molt")).toBeInTheDocument();
+    expect(screen.getByText("还没有孵化项目 → 从种子播种")).toBeInTheDocument();
+  });
+
   it("edits a workspace in the same dialog", async () => {
     let patched: Record<string, unknown> | null = null;
     server.use(
