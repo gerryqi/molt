@@ -100,8 +100,8 @@ def _check_path(path: str, is_new: bool) -> None:
         if not auto_ok:
             raise RuleError(f"path is frozen: {path}")
     if not is_new:
-        for pattern in PROFILE.compiled_readonly():
-            if pattern.search(path):
+        for readonly in PROFILE.compiled_readonly():
+            if readonly.search(path):
                 raise RuleError(f"path is read-only: {path}")
     if is_new:
         if not any(pattern.match(path) for pattern in NEW_FILE_PATTERNS):
