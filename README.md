@@ -6,7 +6,7 @@ English | [简体中文](README.zh-CN.md)
 
 Keywords: self-evolving agents · recursive self-improvement (RSI) · autonomous coding agent · LLM orchestration · multi-agent systems · agentic AI · project incubation · Python · FastAPI · Next.js
 
-Current version: **1.6.1**. See [CHANGELOG.md](CHANGELOG.md) and [docs/MILESTONES.md](docs/MILESTONES.md).
+Current version: **1.7.0**. See [CHANGELOG.md](CHANGELOG.md) and [docs/MILESTONES.md](docs/MILESTONES.md).
 
 ![Molt web console — self-evolution requirement queue](docs/assets/molt-console-requirements.png)
 
