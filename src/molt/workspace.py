@@ -36,6 +36,21 @@ SELF_FROZEN: tuple[str, ...] = (
     "src/molt/proof_gate.py",
     "src/molt/reviewers.py",
     "src/molt/repeat_failures.py",
+    "src/molt/web_gate.py",
+    # console build/config + auth UI + dictionary loader stay developer-owned (F-023)
+    "web/package.json",
+    "web/package-lock.json",
+    "web/next.config.mjs",
+    "web/next-env.d.ts",
+    "web/tsconfig.json",
+    "web/postcss.config.mjs",
+    "web/eslint.config.mjs",
+    "web/vitest.config.ts",
+    "web/vitest.setup.ts",
+    "web/playwright.config.ts",
+    "web/src/i18n/index.tsx",
+    "web/src/components/LoginView.tsx",
+    "web/src/lib/AuthContext.tsx",
 )
 SELF_EDITABLE: tuple[str, ...] = (
     "src/molt/scout.py",
@@ -43,11 +58,41 @@ SELF_EDITABLE: tuple[str, ...] = (
     "src/molt/world.py",
     "src/molt/__main__.py",
 )
+SELF_EDITABLE_PREFIXES: tuple[str, ...] = (
+    "web/src/components/",
+    "web/src/lib/",
+    "web/src/app/",
+    "web/src/i18n/",
+)
+SELF_READONLY_PATTERNS: tuple[str, ...] = (
+    r"\.test\.[jt]sx?$",
+    r"\.spec\.[jt]sx?$",
+)
+SELF_PROTECTED_PREFIXES: tuple[str, ...] = (
+    "tests/",
+    "requirements/",
+    "state/",
+    "web/e2e/",
+    "web/src/test/",
+    "web/src/app/login/",
+    "web/src/app/users/",
+    "web/src/app/menus/",
+)
 SELF_NEW_FILE_PATTERNS: tuple[str, ...] = (
     r"^src/molt/[a-z_][a-z0-9_]*\.py$",
     r"^tests/auto/test_[a-z0-9_]+\.py$",
+    r"^web/src/components/[A-Z][A-Za-z0-9]*\.tsx$",
+    r"^web/src/components/[A-Z][A-Za-z0-9]*\.test\.tsx$",
+    r"^web/src/lib/[a-z_][a-z0-9_]*\.ts$",
+    r"^web/src/app/[a-z0-9][a-z0-9/_-]*\.tsx$",
 )
-SELF_GLOBS: tuple[str, ...] = ("src/molt/*.py", "tests/auto/test_*.py")
+SELF_GLOBS: tuple[str, ...] = (
+    "src/molt/*.py",
+    "tests/auto/test_*.py",
+    "web/src/components/*.tsx",
+    "web/src/lib/*.ts",
+    "web/src/app/**/*.tsx",
+)
 SELF_TOPIC_RULES = (
     "请从本轮抓取到的 GitHub/arXiv 条目中，只挑选与「自我迭代系统」直接相关的点，写成可执行、可验收的需求卡：\n"
     "自我进化/自我改进 agent、提示词自动优化、自我调试与自动改代码、自我评测基准、记忆与经验回放、"
@@ -73,12 +118,14 @@ class WorkspaceProfile:
     # sandbox policy
     frozen: tuple[str, ...] = SELF_FROZEN
     editable: tuple[str, ...] = SELF_EDITABLE
+    editable_prefixes: tuple[str, ...] = ()
+    readonly_patterns: tuple[str, ...] = ()
     new_file_patterns: tuple[str, ...] = SELF_NEW_FILE_PATTERNS
     new_file_globs: tuple[str, ...] = SELF_GLOBS
     tests_dir: str = "tests"
     auto_tests_dir: str = "tests/auto"
     # _check_path: paths under these prefixes are frozen unless they start with auto_exception
-    protected_prefixes: tuple[str, ...] = ("tests/", "requirements/", "state/")
+    protected_prefixes: tuple[str, ...] = SELF_PROTECTED_PREFIXES
     auto_exception: str = "tests/auto/"
     # world sources (nova override; empty => fall back to shared defaults)
     github_watchlist: tuple[str, ...] = ()
@@ -95,17 +142,21 @@ class WorkspaceProfile:
 
     @property
     def diff_prefixes(self) -> tuple[str, ...]:
-        return (f"{self.src_dir}/", f"{self.auto_tests_dir}/")
+        return (f"{self.src_dir}/", f"{self.auto_tests_dir}/", "web/src/")
 
     def compiled_new_file(self) -> tuple[re.Pattern[str], ...]:
         return tuple(re.compile(p) for p in self.new_file_patterns)
+
+    def compiled_readonly(self) -> tuple[re.Pattern[str], ...]:
+        return tuple(re.compile(p) for p in self.readonly_patterns)
 
     def new_file_rule(self) -> str:
         return " 或 ".join(self.new_file_globs)
 
     def path_rule_text(self) -> str:
-        if self.editable:
-            editable_text = "、".join(self.editable)
+        parts = list(self.editable) + [f"{prefix}*" for prefix in self.editable_prefixes]
+        if parts:
+            editable_text = "、".join(parts)
         else:
             editable_text = f"{self.src_dir}/*.py 与 {self.auto_tests_dir}/test_*.py 中的现有文件"
         return (
@@ -114,11 +165,14 @@ class WorkspaceProfile:
             + "；只能新建 "
             + self.new_file_rule()
             + "；"
-            "其他路径（如 evaluation/、docs/、scripts/、configs/ 等）不允许写入，需求、工单与测试也不得依赖这些路径。"
+            "其他路径（如 evaluation/、docs/、scripts/、configs/、web 配置与登录/测试目录 等）不允许写入，需求、工单与测试也不得依赖这些路径。"
         )
 
 
-SELF_PROFILE = WorkspaceProfile()
+SELF_PROFILE = WorkspaceProfile(
+    editable_prefixes=SELF_EDITABLE_PREFIXES,
+    readonly_patterns=SELF_READONLY_PATTERNS,
+)
 
 _CACHE: dict[str, WorkspaceProfile] = {DEFAULT_WORKSPACE_ID: SELF_PROFILE}
 
@@ -173,7 +227,7 @@ def _build(raw: dict[str, Any]) -> WorkspaceProfile:
             f"你是 {name} 的 Artisan（执行工匠）。你根据需求卡和验收标准，为该项目编写代码与自动化测试。\n"
         )
     for key in (
-        "frozen", "editable", "new_file_patterns", "new_file_globs", "diff_prefixes",
+        "frozen", "editable", "editable_prefixes", "readonly_patterns", "new_file_patterns", "new_file_globs", "diff_prefixes",
         "protected_prefixes", "github_watchlist", "arxiv_queries",
     ):
         if isinstance(data.get(key), list):

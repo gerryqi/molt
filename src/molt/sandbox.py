@@ -26,8 +26,8 @@ FROZEN_FILES = PROFILE.frozen
 EDITABLE_FILES = PROFILE.editable
 NEW_FILE_PATTERNS = PROFILE.compiled_new_file()
 PATH_RULE_TEXT = PROFILE.path_rule_text()
-MAX_FILES = 3
-MAX_LINES = 200
+MAX_FILES = 5
+MAX_LINES = 260
 FORBIDDEN_PATTERNS = (
     r"\bsubprocess\b",
     r"os\.system",
@@ -99,15 +99,19 @@ def _check_path(path: str, is_new: bool) -> None:
     if path in FROZEN_FILES or path.startswith(PROFILE.protected_prefixes):
         if not auto_ok:
             raise RuleError(f"path is frozen: {path}")
+    if not is_new:
+        for pattern in PROFILE.compiled_readonly():
+            if pattern.search(path):
+                raise RuleError(f"path is read-only: {path}")
     if is_new:
         if not any(pattern.match(path) for pattern in NEW_FILE_PATTERNS):
             raise RuleError(f"new file path not allowed: {path}")
         if path in FROZEN_FILES:
             raise RuleError(f"path is frozen: {path}")
     elif path not in EDITABLE_FILES and not auto_ok:
-        if not (
-            PROFILE.mode != "self" and any(pattern.match(path) for pattern in NEW_FILE_PATTERNS)
-        ):
+        pattern_ok = any(pattern.match(path) for pattern in NEW_FILE_PATTERNS)
+        prefix_ok = any(path.startswith(prefix) for prefix in PROFILE.editable_prefixes)
+        if not (PROFILE.mode != "self" and pattern_ok) and not prefix_ok:
             raise RuleError(f"path is not editable: {path}")
     lowered = path.lower()
     for pattern in FORBIDDEN_PATTERNS:

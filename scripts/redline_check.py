@@ -25,6 +25,20 @@ EXPECTED_FROZEN = {
     "src/molt/proof_gate.py",
     "src/molt/reviewers.py",
     "src/molt/repeat_failures.py",
+    "src/molt/web_gate.py",
+    "web/package.json",
+    "web/package-lock.json",
+    "web/next.config.mjs",
+    "web/next-env.d.ts",
+    "web/tsconfig.json",
+    "web/postcss.config.mjs",
+    "web/eslint.config.mjs",
+    "web/vitest.config.ts",
+    "web/vitest.setup.ts",
+    "web/playwright.config.ts",
+    "web/src/i18n/index.tsx",
+    "web/src/components/LoginView.tsx",
+    "web/src/lib/AuthContext.tsx",
 }
 EXPECTED_EDITABLE = {
     "src/molt/scout.py",
@@ -45,15 +59,15 @@ def _check_sets(sandbox) -> tuple[bool, str]:
 
 
 def _check_budgets(sandbox, sizing) -> tuple[bool, str]:
-    if sandbox.MAX_LINES > 200:
-        return False, f"sandbox.MAX_LINES widened to {sandbox.MAX_LINES} (max 200)"
-    if sandbox.MAX_FILES > 3:
-        return False, f"sandbox.MAX_FILES widened to {sandbox.MAX_FILES} (max 3)"
+    if sandbox.MAX_LINES > 260:
+        return False, f"sandbox.MAX_LINES widened to {sandbox.MAX_LINES} (max 260)"
+    if sandbox.MAX_FILES > 5:
+        return False, f"sandbox.MAX_FILES widened to {sandbox.MAX_FILES} (max 5)"
     if sizing.MAX_LINES > sandbox.MAX_LINES:
         return False, f"card budget {sizing.MAX_LINES} > sandbox budget {sandbox.MAX_LINES}"
     if sizing.MAX_ACCEPTANCE > 2 or sizing.MAX_CHANGE_POINTS > 2:
         return False, "sizing gate acceptance/change-point limit widened"
-    return True, f"budgets intact (sandbox <=3 files/{sandbox.MAX_LINES} lines, card {sizing.MAX_LINES})"
+    return True, f"budgets intact (sandbox <=5 files/{sandbox.MAX_LINES} lines, card {sizing.MAX_LINES})"
 
 
 def _check_path_rules(sandbox) -> tuple[bool, str]:
@@ -79,6 +93,31 @@ def _check_path_rules(sandbox) -> tuple[bool, str]:
         sandbox._check_path("src/molt/zz_new_module.py", is_new=True)
     except sandbox.RuleError:
         problems.append("new src/molt/*.py files are no longer allowed")
+    for blocked_web in (
+        "web/package.json",
+        "web/next.config.mjs",
+        "web/src/components/LoginView.tsx",
+        "web/src/i18n/index.tsx",
+        "web/src/test/render.tsx",
+        "web/e2e/foo.spec.ts",
+        "web/src/app/login/page.tsx",
+        "web/src/components/OpsView.test.tsx",
+    ):
+        try:
+            sandbox._check_path(blocked_web, is_new=False)
+            problems.append(f"{blocked_web} became writable")
+        except sandbox.RuleError:
+            pass
+    for allowed_web in ("web/src/components/RequirementsView.tsx", "web/src/lib/api.ts", "web/src/i18n/zh-CN.json"):
+        try:
+            sandbox._check_path(allowed_web, is_new=False)
+        except sandbox.RuleError:
+            problems.append(f"{allowed_web} is no longer editable")
+    for new_web in ("web/src/components/CostView.tsx", "web/src/components/CostView.test.tsx"):
+        try:
+            sandbox._check_path(new_web, is_new=True)
+        except sandbox.RuleError:
+            problems.append(f"{new_web} is no longer allowed as a new file")
     if problems:
         return False, "; ".join(problems)
     return True, "path whitelist intact"
