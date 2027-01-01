@@ -9,7 +9,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
-from molt import steward
+from molt import runtime_settings, steward
 from molt.config import Settings
 from molt.ledger import Ledger
 
@@ -67,7 +67,7 @@ class _Case(unittest.TestCase):
         row = dict(self.led.rows("SELECT * FROM tasks WHERE id = ?", (task_id,))[0])
         return dict(row, worktree=str(worktree), branch=f"auto/task-{task_id}")
 
-    def review(self, task: dict, *, proof=None):
+    def review(self, task: dict, *, proof=None, second=None):
         ok_verdict = {
             "satisfied": True,
             "summary": "satisfied",
@@ -87,14 +87,21 @@ class _Case(unittest.TestCase):
             mock.patch.object(steward, "consume_daily", return_value=True).start(),
         ]
         proof_mod = mock.patch.object(steward, "proof_gate").start()
-        started.append(proof_mod)
+        reviewers_mod = mock.patch.object(steward, "reviewers").start()
+        started.extend([proof_mod, reviewers_mod])
         for handle in started:
             self.addCleanup(handle.stop)
         proof_mod.check.return_value = proof
+        reviewers_mod.second_opinion.return_value = second or {
+            "available": True,
+            "satisfied": True,
+            "summary": "ok",
+            "concerns": [],
+        }
         llm = started[6]
         logs: list[str] = []
         outcome = steward.review_task(self.settings, self.settings.repo_root, self.led, task, client=None, log=logs.append)
-        return outcome, logs, {"llm": llm, "proof": proof_mod, "create": started[7]}
+        return outcome, logs, {"llm": llm, "proof": proof_mod, "reviewers": reviewers_mod, "create": started[7]}
 
 
 class ProofGateWiringTest(_Case):
@@ -119,6 +126,31 @@ class ProofGateWiringTest(_Case):
         outcome, _logs, mocks = self.review(task, proof=None)
         self.assertEqual(outcome["status"], "merged")
         mocks["llm"].assert_called_once()
+
+
+class SecondOpinionWiringTest(_Case):
+    def test_disagreeing_second_opinion_rejects_after_first_approval(self):
+        task = self.setup_task()
+        second = {"available": True, "satisfied": False, "summary": "测试断言弱化", "concerns": ["断言被弱化"]}
+        outcome, _logs, mocks = self.review(task, proof=None, second=second)
+        self.assertEqual(outcome["status"], "rejected")
+        self.assertIn("第二意见", outcome["reason"])
+        mocks["llm"].assert_called_once()
+        actions = [row["action"] for row in self.led.rows("SELECT action FROM events")]
+        self.assertIn("second_opinion", actions)
+
+    def test_unavailable_second_opinion_does_not_block(self):
+        task = self.setup_task()
+        second = {"available": False, "satisfied": False, "summary": "second opinion unavailable", "concerns": []}
+        outcome, _logs, _mocks = self.review(task, proof=None, second=second)
+        self.assertEqual(outcome["status"], "merged")
+
+    def test_second_opinion_switch_off_skips_the_call(self):
+        runtime_settings.update_settings(self.led, {"review.second_opinion": False}, "admin")
+        task = self.setup_task()
+        outcome, _logs, mocks = self.review(task, proof=None)
+        self.assertEqual(outcome["status"], "merged")
+        mocks["reviewers"].second_opinion.assert_not_called()
 
 
 if __name__ == "__main__":

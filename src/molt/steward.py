@@ -11,7 +11,7 @@ import time
 from pathlib import Path
 from typing import Any, Callable
 
-from . import acceptance_check, experience, failure_taxonomy, internal_tasks, planner, proof_gate, revision_proposer, runtime_settings, sandbox, sizing, world
+from . import acceptance_check, experience, failure_taxonomy, internal_tasks, planner, proof_gate, reviewers, revision_proposer, runtime_settings, sandbox, sizing, world
 from . import workspace as _workspace
 from .budget import consume_daily as _consume_daily, tokens_exhausted
 from .config import Settings
@@ -679,6 +679,33 @@ def review_task(
             }
     log(f"[steward] review task #{task['id']} tests_ok={checks['ok']} llm_satisfied={verdict['satisfied']} :: {verdict['summary'][:100]}")
     passed = checks["ok"] and verdict["satisfied"]
+
+    # F-021: independent second opinion before any expensive post-checks (it can only reject).
+    if passed and checks["ok"] and runtime_settings.get_bool(led, "review.second_opinion", True):
+        if consume_daily(settings, led):
+            second = reviewers.second_opinion(client, requirement, task, diff_text or "(no diff)", checks["output"], log)
+            led.audit(
+                "steward",
+                "second_opinion",
+                f"task:{task['id']}",
+                {
+                    "available": bool(second.get("available")),
+                    "satisfied": bool(second.get("satisfied")),
+                    "summary": str(second.get("summary", ""))[:200],
+                    "concerns": list(second.get("concerns") or [])[:5],
+                },
+            )
+            if second.get("available") and not second.get("satisfied"):
+                detail = str(second.get("summary", "")) or "; ".join(str(c) for c in (second.get("concerns") or []))
+                verdict = {
+                    "satisfied": False,
+                    "summary": ("第二意见拒绝: " + detail)[:400],
+                    "items": verdict.get("items", []),
+                }
+                passed = False
+                log(f"[steward] second opinion rejected task #{task['id']}: {detail[:160]}")
+        else:
+            _audit_budget_once(led, task["id"], "review", log)
 
     # W-03: sampled test recheck in the worktree before merging
     if passed and worktree.is_dir():
