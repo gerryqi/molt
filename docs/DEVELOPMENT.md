@@ -74,7 +74,12 @@ Cheat sheet: **use English for anything a machine or the code repository reads; 
 - Commit granularity follows functional modules; use `git add <explicit paths>`, never `git add -A` to pick up unrelated files.
 - Commit messages are in English; one commit does one thing (docs and code are committed separately; MILESTONES goes in the same commit as its batch).
 - Every batch must finish with `python scripts/tasks.py ci` fully green (compile / test / test-auto / lint / typecheck / audit / redline).
-- Red lines (see `scripts/redline_check.py`): frozen-kernel files `ledger/steward/artisan/anchor/config/llm/sandbox` plus the gate modules `proof_gate/reviewers/repeat_failures` must not be modified by candidates; candidates may only modify `scout/planner/world/__main__.py`, add new `src/molt/*.py`, and add `tests/auto/test_*.py`; each card has ≤2 acceptance criteria / ≤2 change points / ≤150 lines; sandbox ≤3 files / ≤200 lines; hidden audit tokens must not appear in prompts; `.env` must never be committed. Modifying the frozen kernel is developer-track work and requires unit tests + redline check to pass.
+- Red lines (see `scripts/redline_check.py`): frozen-kernel files `ledger/steward/artisan/anchor/config/llm/sandbox` plus the gate modules `proof_gate/reviewers/repeat_failures` must not be modified by candidates; candidates may only modify `scout/planner/world/__main__.py`, add new `src/molt/*.py`, and add `tests/auto/test_*.py`; each card has ≤2 acceptance criteria / ≤2 change points / ≤150 lines; sandbox ≤5 files / ≤260 lines; hidden audit tokens must not appear in prompts; `.env` must never be committed. Modifying the frozen kernel is developer-track work and requires unit tests + redline check to pass.
+- Console (web/) evolution (F-023, ADR 0008): candidates may edit `web/src/{components,lib,app,i18n}` and create
+  `web/src/components/[A-Z]*.tsx` / `*.test.tsx`, `web/src/lib/[a-z_]*.ts`, `web/src/app/[a-z0-9/**]*.tsx`;
+  `web/package.json`, build/test configs, `web/src/i18n/index.tsx`, `LoginView.tsx`, `AuthContext.tsx`, `web/e2e/`,
+  `web/src/test/`, `web/src/app/{login,users,menus}/` and existing `*.test.tsx` stay frozen/read-only; budget is
+  5 files / 260 lines; a web diff must pass `web_gate` (static i18n/CJK/test-shape + node gate when toolchain present).
 - New modules must include "caller assertions" (unit tests + a real entry-point call), otherwise they count as undelivered (historical lesson: 7 orphan functions).
 
 ## 8. Cleanup and Hygiene
