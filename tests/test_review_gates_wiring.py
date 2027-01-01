@@ -67,7 +67,7 @@ class _Case(unittest.TestCase):
         row = dict(self.led.rows("SELECT * FROM tasks WHERE id = ?", (task_id,))[0])
         return dict(row, worktree=str(worktree), branch=f"auto/task-{task_id}")
 
-    def review(self, task: dict, *, proof=None, second=None):
+    def review(self, task: dict, *, proof=None, second=None, web=None):
         ok_verdict = {
             "satisfied": True,
             "summary": "satisfied",
@@ -87,11 +87,13 @@ class _Case(unittest.TestCase):
             mock.patch.object(steward, "consume_daily", return_value=True),
             mock.patch.object(steward, "proof_gate"),
             mock.patch.object(steward, "reviewers"),
+            mock.patch.object(steward, "web_gate"),
         ]
         for patcher in patchers:
             self.addCleanup(patcher.stop)
         mocks = [patcher.start() for patcher in patchers]
-        proof_mod, reviewers_mod = mocks[9], mocks[10]
+        proof_mod, reviewers_mod, web_mod = mocks[9], mocks[10], mocks[11]
+        web_mod.check.return_value = web
         proof_mod.check.return_value = proof
         reviewers_mod.second_opinion.return_value = second or {
             "available": True,
@@ -102,7 +104,7 @@ class _Case(unittest.TestCase):
         llm = mocks[6]
         logs: list[str] = []
         outcome = steward.review_task(self.settings, self.settings.repo_root, self.led, task, client=None, log=logs.append)
-        return outcome, logs, {"llm": llm, "proof": proof_mod, "reviewers": reviewers_mod, "create": mocks[7]}
+        return outcome, logs, {"llm": llm, "proof": proof_mod, "reviewers": reviewers_mod, "web": web_mod, "create": mocks[7]}
 
 
 class ProofGateWiringTest(_Case):
@@ -152,6 +154,28 @@ class SecondOpinionWiringTest(_Case):
         outcome, _logs, mocks = self.review(task, proof=None)
         self.assertEqual(outcome["status"], "merged")
         mocks["reviewers"].second_opinion.assert_not_called()
+
+
+class WebGateWiringTest(_Case):
+    def test_web_gate_failure_rejects_before_the_llm_review(self):
+        task = self.setup_task()
+        report = {"ok": False, "reason": "web static gate: cjk=['web/src/components/CostView.tsx: 费用']", "built_out": ""}
+        outcome, _logs, mocks = self.review(task, proof=None, web=report)
+        self.assertEqual(outcome["status"], "rejected")
+        self.assertIn("Web 门拒绝", outcome["reason"])
+        mocks["llm"].assert_not_called()
+
+    def test_built_out_is_published_into_web_out_after_merge(self):
+        task = self.setup_task()
+        built = self.tmp / "built-out"
+        built.mkdir(parents=True, exist_ok=True)
+        (built / "index.html").write_text("<html>console</html>", encoding="utf-8")
+        report = {"ok": True, "reason": "", "built_out": str(built)}
+        outcome, _logs, _mocks = self.review(task, proof=None, web=report)
+        self.assertEqual(outcome["status"], "merged")
+        self.assertTrue((self.tmp / "web" / "out" / "index.html").is_file())
+        actions = [row["action"] for row in self.led.rows("SELECT action FROM events")]
+        self.assertIn("web_out_published", actions)
 
 
 if __name__ == "__main__":

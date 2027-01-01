@@ -7,11 +7,12 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
 import time
 from pathlib import Path
 from typing import Any, Callable
 
-from . import acceptance_check, experience, failure_taxonomy, internal_tasks, planner, proof_gate, repeat_failures, reviewers, revision_proposer, runtime_settings, sandbox, sizing, world
+from . import acceptance_check, experience, failure_taxonomy, internal_tasks, planner, proof_gate, repeat_failures, reviewers, revision_proposer, runtime_settings, sandbox, sizing, web_gate, world
 from . import workspace as _workspace
 from .budget import consume_daily as _consume_daily, tokens_exhausted
 from .config import Settings
@@ -638,6 +639,14 @@ def review_task(
             log(f"[steward] proof gate skipped for task #{task['id']}: {type(exc).__name__}: {exc}")
             proof = None
     proof_reason = str((proof or {}).get("reason", "")) if proof and not proof.get("ok", True) else ""
+    web_report: dict[str, Any] | None = None
+    if not guard_markers and checks["ok"] and worktree.is_dir() and branch:
+        try:
+            web_report = web_gate.check(led, repo, task, branch, worktree, diff_text or "", log=log)
+        except Exception as exc:
+            log(f"[steward] web gate skipped for task #{task['id']}: {type(exc).__name__}: {exc}")
+            web_report = None
+    web_reason = str((web_report or {}).get("reason", "")) if web_report and not web_report.get("ok", True) else ""
     if guard_markers:
         verdict = {
             "satisfied": False,
@@ -658,6 +667,9 @@ def review_task(
     elif proof_reason:
         verdict = {"satisfied": False, "summary": ("证明门拒绝: " + proof_reason)[:400], "items": []}
         log(f"[steward] proof gate rejected task #{task['id']}: {proof_reason[:200]}")
+    elif web_reason:
+        verdict = {"satisfied": False, "summary": ("Web 门拒绝: " + web_reason)[:400], "items": []}
+        log(f"[steward] web gate rejected task #{task['id']}: {web_reason[:200]}")
     else:
         if not consume_daily(settings, led):
             _audit_budget_once(led, task["id"], "review", log)
@@ -859,6 +871,16 @@ def review_task(
     )
     commit = sandbox.git_ok(repo, "rev-parse", branch)
     _merge_candidate_branch(repo, branch)
+    built_out = str((web_report or {}).get("built_out") or "")
+    if built_out and Path(built_out).is_dir():
+        try:
+            target = Path(repo) / "web" / "out"
+            if target.exists():
+                shutil.rmtree(target)
+            shutil.copytree(built_out, target)
+            led.audit("steward", "web_out_published", f"task:{task['id']}", {"built_out": built_out[:200]})
+        except Exception as exc:
+            log(f"[steward] web/out publish skipped: {type(exc).__name__}: {exc}")
     tag = f"v-{requirement['req_id']}-t{task['id']}".replace("/", "-")
     sandbox.git_ok(repo, "tag", "-f", "-a", tag, "-m", f"{requirement['req_id']} — {requirement['title']}"[:200])
     is_anchor_deploy = _PROFILE.deploy == "anchor"
