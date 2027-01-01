@@ -39,7 +39,7 @@ class ReleaseMetadataTest(unittest.TestCase):
         project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
         versions = {str(project["project"]["version"]), str(molt.__version__), str(PRODUCT_VERSION)}
         self.assertEqual(len(versions), 1, f"version mismatch: {versions}")
-        self.assertEqual(versions.pop(), "1.6.1")
+        self.assertEqual(versions.pop(), "1.7.0")
 
     def test_bilingual_changelogs_have_unreleased_or_version_sections(self):
         english = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")

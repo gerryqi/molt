@@ -243,7 +243,7 @@ class MiscApiTest(unittest.TestCase):
 
             ops = api.get_ops(settings)
             self.assertEqual(ops["schema_version"], 1)
-            self.assertEqual(ops["product_version"], "1.6.1")
+            self.assertEqual(ops["product_version"], "1.7.0")
             names = {check["name"] for check in ops["checks"]}
             self.assertIn("ledger_audit", names)
             self.assertIn("active_snapshot", names)

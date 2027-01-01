@@ -1,7 +1,7 @@
 # 回滚演练记录（E3-1）
 
-- 演练时间（UTC）：2026-12-30T02:35:34+00:00 → 2026-12-30T02:35:35+00:00
-- 代码版本：git HEAD `df8e6d7`；Python 3.12.4（Windows-10-10.0.19045-SP0）
+- 演练时间（UTC）：2027-01-01T05:24:27+00:00 → 2027-01-01T05:24:28+00:00
+- 代码版本：git HEAD `9c3addc`；Python 3.11.3（Windows-10-10.0.26300-SP0）
 - 执行命令：`bash scripts/rollback_drill.sh --record docs/runbooks/rollback-drill.md`
 - 隔离性：在临时 git 仓库 + 临时 Ledger 中运行，未触碰 live 账本 / 快照 / 进程（工作区已清理）
 - 结果：PASS（4/4 步通过；审计链校验 `verify_audit=True`）

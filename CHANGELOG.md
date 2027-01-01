@@ -7,6 +7,8 @@ Chinese version: [CHANGELOG.zh-CN.md](CHANGELOG.zh-CN.md)
 
 ## [Unreleased]
 
+## [1.7.0] - 2027-01-01
+
 ### Added
 - New failure class `gate_rejected`: rejections coming from the deterministic gates (diff guard, proof gate,
   web gate, second opinion, acceptance precheck) are no longer folded into `review_rejected`.

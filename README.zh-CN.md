@@ -6,7 +6,7 @@
 
 中文关键词：自进化智能体 · 递归自我改进(RSI) · 自主编程智能体 · LLM 编排 · 多智能体系统 · Agentic AI · 智能体孵化 · 自主验证与回滚
 
-当前版本：**1.6.1**。见 [CHANGELOG.zh-CN.md](CHANGELOG.zh-CN.md) 与 [docs/MILESTONES.md](docs/MILESTONES.md)。
+当前版本：**1.7.0**。见 [CHANGELOG.zh-CN.md](CHANGELOG.zh-CN.md) 与 [docs/MILESTONES.md](docs/MILESTONES.md)。
 
 ![Molt Web 控制台 — 自进化需求队列](docs/assets/molt-console-requirements.png)
 

@@ -18,7 +18,7 @@ from .config import Settings
 from .ledger import SCHEMA_VERSION, Ledger
 
 API_SCHEMA_VERSION = 1
-PRODUCT_VERSION = "1.6.1"
+PRODUCT_VERSION = "1.7.0"
 ROLES = ("scout", "steward", "artisan")
 HEARTBEAT_MAX_AGE = {"scout": 420.0, "steward": 120.0, "artisan": 120.0}
 RECENT_EVENTS = 8
